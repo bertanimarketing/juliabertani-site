@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Video editing — Julia Bertani</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Video editing portfolio: reels edited by Julia Bertani, as published by her clients on Instagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&family=Inter+Tight:wght@300;400;500;600&display=swap">
+<style>
+/* Layout: header → title + facts → what I do on every video → gallery of Instagram players → next */
+:root{
+  --bg:#222428; --bg2:#1B1D20; --fg:#F4F1EC; --rose:#DCC8C4; --steel:#8B9196; --line:#3E4247; --ink:#3F4448;
+  --display:'Libre Bodoni', Georgia, 'Times New Roman', serif;
+  --body:'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --gl:max(clamp(20px, 4vw, 56px), env(safe-area-inset-left, 0px));
+  --gr:max(clamp(20px, 4vw, 56px), env(safe-area-inset-right, 0px));
+  color-scheme:dark;
+  padding-top:env(safe-area-inset-top, 0px); padding-bottom:env(safe-area-inset-bottom, 0px);
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--fg)}
+a:focus-visible,button:focus-visible{outline:1px solid var(--rose);outline-offset:6px}
+.g{padding-left:var(--gl);padding-right:var(--gr)}
+.label{margin:0;font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
+.u{position:relative;text-decoration:none;color:var(--fg)}
+.u::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.u:hover::after,.u:focus-visible::after,.u[aria-current]::after{transform:scaleX(1);transform-origin:left}
+.u[aria-current]::after{background:var(--rose)}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border-radius:999px;background:var(--rose);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.06em;transition:background-color .4s}
+.pill:hover{background:var(--fg)}
+.pill.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.pill.ghost:hover{border-color:var(--rose);background:transparent}
+
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-block:26px}
+.brand{color:var(--fg);text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.42em}
+.top nav{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(18px, 3vw, 44px);font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+
+/* Title */
+.head{padding-block:clamp(56px, 8vw, 120px) clamp(40px, 5vw, 64px);display:flex;flex-direction:column;gap:32px}
+.head .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px}
+h1{margin:0;font-family:var(--display);font-weight:500;font-size:clamp(72px, 14vw, 220px);line-height:.84;letter-spacing:-.025em}
+h1 em{color:var(--rose)}
+.lede{margin:0;max-width:30ch;font-family:var(--display);font-size:clamp(22px, 2.2vw, 32px);line-height:1.25}
+dl.facts{margin:0;display:grid;grid-template-columns:repeat(auto-fit, minmax(170px, 240px));gap:24px;border-top:1px solid var(--line);padding-top:24px}
+dl.facts div{display:flex;flex-direction:column;gap:8px}
+dt{font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
+dd{margin:0;font-size:16px;line-height:1.45}
+
+/* What I do on every video */
+.did{padding-block:clamp(72px, 9vw, 140px);display:grid;grid-template-columns:repeat(12, minmax(0, 1fr));gap:40px clamp(16px, 2vw, 32px);border-top:1px solid var(--line)}
+.did .label{grid-column:1 / -1}
+.did h2{grid-column:1 / span 10;margin:0;font-family:var(--display);font-weight:400;font-size:clamp(36px, 5vw, 80px);line-height:1.05}
+.did h2 em{color:var(--rose)}
+.chips{grid-column:6 / -1;display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.chips li{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font-size:14px}
+.chips li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rose)}
+@media (max-width:860px){.did{grid-template-columns:minmax(0, 1fr)}.did h2,.chips{grid-column:1 / -1}}
+
+/* Gallery */
+.reels{padding-block:0 clamp(80px, 10vw, 140px);display:flex;flex-direction:column;gap:clamp(28px, 3vw, 44px)}
+.reels-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 32px}
+.reels-head h2{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(40px, 5vw, 76px);line-height:1}
+.reels-head h2 em{color:var(--rose)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{min-height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg);font:500 13px/1 var(--body);letter-spacing:.06em;cursor:pointer;transition:background-color .3s,border-color .3s,color .3s}
+.filters button:hover{border-color:var(--rose)}
+.filters button[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:var(--ink)}
+.wall{display:grid;grid-template-columns:repeat(auto-fill, minmax(min(100%, 328px), 1fr));gap:clamp(16px, 2vw, 28px);align-items:start}
+.reel{display:flex;flex-direction:column;gap:12px;min-width:0}
+.reel[hidden]{display:none}
+.reel .cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.reel .cap h3{margin:0;font-family:var(--display);font-weight:500;font-size:22px;line-height:1.1}
+.reel .cap span{font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--rose);white-space:nowrap}
+.player{border-radius:22px;overflow:hidden;background:#fff;min-height:200px}
+/* Instagram's own embed: keep it edge to edge inside the rounded frame */
+.player .instagram-media,.player iframe{margin:0 !important;min-width:0 !important;max-width:none !important;width:100% !important;border:0 !important;border-radius:0 !important;box-shadow:none !important}
+/* Shown before Instagram's script turns the link into a player, or if it can't load */
+.fallback{display:flex;flex-direction:column;justify-content:space-between;gap:24px;aspect-ratio:9/16;padding:28px;background:var(--bg2);color:var(--fg);text-decoration:none;border:1px solid var(--line);border-radius:22px}
+.fallback b{font-family:var(--display);font-weight:500;font-size:34px;line-height:1}
+.fallback span{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
+/* Empty slot, until a link is added */
+.slot{aspect-ratio:9/16;border-radius:22px;border:1px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--steel);text-align:center;padding:24px}
+.slot i{width:64px;height:64px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-style:normal;color:var(--rose)}
+.slot span{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px;padding-block:clamp(80px, 10vw, 140px);border-top:1px solid var(--line)}
+.next p{margin:0;max-width:16ch;font-family:var(--display);font-weight:500;font-size:clamp(44px, 6vw, 96px);line-height:.95;letter-spacing:-.02em}
+.next p em{color:var(--rose)}
+.next .acts{display:flex;flex-wrap:wrap;gap:12px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:24px;border-top:1px solid var(--line);font-size:12px;letter-spacing:.1em}
+</style>
+</head>
+<body>
+<script>
+// Always open this page at the top, unless the link points to a section (#…).
+(function () {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  function top() { if (!location.hash) window.scrollTo(0, 0); }
+  top();
+  window.addEventListener('load', top);
+  window.addEventListener('pageshow', top);
+})();
+</script>
+<header class="top g">
+  <a class="brand" href="./">BERTANI</a>
+  <nav aria-label="Main">
+    <a class="u" href="./#work" aria-current="page">Work</a>
+    <a class="u" href="./#about">About</a>
+    <a class="u" href="services.html">Services</a>
+    <a class="u" href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="head g" aria-label="Video editing">
+    <p class="label">(Case · Video editing)</p>
+    <div class="row">
+      <h1 data-pt="Vídeos <em>editados</em>">Video <em>edits</em></h1>
+      <p class="lede">Reels I edited, exactly as my clients posted them.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>My role</dt><dd>Editing, from raw footage to ready to post</dd></div>
+      <div><dt>Format</dt><dd>Instagram Reels, vertical 9:16</dd></div>
+      <div><dt>Made for</dt><dd>Brands and creators in Dubai and Brazil</dd></div>
+    </dl>
+  </section>
+
+  <section class="did g" aria-label="On every video">
+    <p class="label">(On every video)</p>
+    <h2>The first second decides if people <em>stay.</em> I edit for that second, and for every one after it.</h2>
+    <ul class="chips">
+      <li>Hook in the first second</li>
+      <li>Rhythm and cuts</li>
+      <li>On-screen text</li>
+      <li>Sound and music</li>
+      <li>Colour</li>
+      <li>Cover</li>
+    </ul>
+  </section>
+
+  <section class="reels g" aria-label="Gallery">
+    <div class="reels-head">
+      <h2>Edited <em>by me</em></h2>
+      <div class="filters" role="group" aria-label="Filter by client"></div>
+    </div>
+    <div class="wall" id="wall"></div>
+  </section>
+
+  <section class="next g" aria-label="Next">
+    <p>Need videos that <em>hold attention?</em></p>
+    <div class="acts">
+      <a class="pill ghost" href="./#work">← All work</a>
+      <a class="pill" href="contact.html">Let’s talk →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot g">
+  <span>© 2026 Julia Bertani</span>
+  <span>Videos edited by me, published by each client.</span>
+</footer>
+
+<script>
+/* ============================================================
+   THE VIDEOS — paste each Instagram link here.
+   One line per video, in the order they should appear.
+   • url:    the link from Instagram (Share → Copy link). Reels or posts both work.
+   • client: the name shown above the player (also used for the filter buttons).
+   • tag:    a short word on the right, e.g. Reel, Ad, Event. Optional.
+   client and tag can stay empty (''): the Instagram player already shows the account.
+   Leave url empty ('') to show an empty slot.
+   ============================================================ */
+var VIDEOS = [
+  { url: 'https://www.instagram.com/reel/Dfp9o-mxON1/', client: '', tag: '' },
+  { url: 'https://www.instagram.com/p/Debj1QGomNX/', client: '', tag: '' },
+  { url: 'https://www.instagram.com/p/DeRtwopDElO/', client: '', tag: '' },
+  { url: 'https://www.instagram.com/p/Dbx767sseF8/', client: '', tag: '' },
+  { url: 'https://www.instagram.com/p/DfhezXXOruz/', client: '', tag: '' },
+  { url: 'https://www.instagram.com/p/DgPhb7RxRJQ/', client: '', tag: '' },
+  { url: 'https://www.instagram.com/p/DgxDieVuZTg/', client: '', tag: '' },
+  { url: 'https://www.instagram.com/p/DgW33wSuNSP/', client: '', tag: '' }
+];
+</script>
+<script src="i18n.js"></script>
+<script>
+(function () {
+  var t = window.__t || function (s) { return s; };
+  var wall = document.getElementById('wall');
+  var filters = document.querySelector('.filters');
+
+  // Clean any Instagram link down to https://www.instagram.com/reel/CODE/ (drops ?igsh=… tracking).
+  function clean(url) {
+    var m = String(url || '').match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/i);
+    if (!m) return '';
+    var kind = m[1].toLowerCase() === 'reels' ? 'reel' : m[1].toLowerCase();
+    return 'https://www.instagram.com/' + kind + '/' + m[2] + '/';
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+
+  var hasLinks = false;
+  VIDEOS.forEach(function (v) {
+    var link = clean(v.url);
+    var item = el('article', 'reel');
+    item.dataset.client = v.client || '';
+    var cap = el('div', 'cap');
+    cap.appendChild(el('h3', '', v.client || ''));
+    if (v.tag) cap.appendChild(el('span', '', t(v.tag)));
+    if (v.client || v.tag) item.appendChild(cap);
+
+    if (link) {
+      hasLinks = true;
+      var player = el('div', 'player');
+      var q = document.createElement('blockquote');
+      q.className = 'instagram-media';
+      q.setAttribute('data-instgrm-permalink', link + '?utm_source=ig_embed&utm_campaign=loading');
+      q.setAttribute('data-instgrm-version', '14');
+      var a = el('a', 'fallback');
+      a.href = link; a.target = '_blank'; a.rel = 'noopener';
+      a.appendChild(el('b', '', v.client || t('Watch the video')));
+      a.appendChild(el('span', '', t('Watch on Instagram →')));
+      q.appendChild(a);
+      player.appendChild(q);
+      item.appendChild(player);
+    } else {
+      var slot = el('div', 'slot');
+      slot.appendChild(el('i', '', '▶'));
+      slot.appendChild(el('span', '', t('Video coming soon')));
+      item.appendChild(slot);
+    }
+    wall.appendChild(item);
+  });
+
+  // Filter buttons, one per client (only when there is more than one client).
+  var names = [];
+  VIDEOS.forEach(function (v) { if (v.client && names.indexOf(v.client) < 0) names.push(v.client); });
+  if (names.length > 1) {
+    ['All'].concat(names).forEach(function (n, i) {
+      var b = el('button', '', i === 0 ? t('All') : n);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        filters.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        wall.querySelectorAll('.reel').forEach(function (r) { r.hidden = i !== 0 && r.dataset.client !== n; });
+      });
+      filters.appendChild(b);
+    });
+  }
+
+  // Instagram's own script turns each link into its player.
+  if (hasLinks) {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.instagram.com/embed.js';
+    s.onload = function () { if (window.instgrm) window.instgrm.Embeds.process(); };
+    document.body.appendChild(s);
+  }
+})();
+</script>
+</body>
+</html>

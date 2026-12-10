@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact — Julia Bertani</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Get in touch with Julia Bertani — marketing, campaigns and content in Dubai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&family=Inter+Tight:wght@300;400;500&display=swap">
+<style>
+/* Layout: two columns — the invitation and details on the left, the brief form on the right */
+:root{
+  --bg:#222428; --fg:#F4F1EC; --rose:#DCC8C4; --steel:#8B9196; --line:#3E4247; --field:#4A4F55; --ink:#3F4448;
+  --display:'Libre Bodoni', Georgia, 'Times New Roman', serif;
+  --body:'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --gl:max(clamp(20px, 4vw, 56px), env(safe-area-inset-left, 0px));
+  --gr:max(clamp(20px, 4vw, 56px), env(safe-area-inset-right, 0px));
+  color-scheme:dark;
+  padding-top:env(safe-area-inset-top, 0px); padding-bottom:env(safe-area-inset-bottom, 0px);
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--fg)}
+a:focus-visible,button:focus-visible{outline:1px solid var(--rose);outline-offset:6px}
+.g{padding-left:var(--gl);padding-right:var(--gr)}
+.u{position:relative;text-decoration:none;color:var(--fg)}
+.u::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.u:hover::after,.u:focus-visible::after,.u[aria-current]::after{transform:scaleX(1);transform-origin:left}
+.u[aria-current]::after{background:var(--rose)}
+.label{margin:0;font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
+
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-block:26px}
+.brand{color:var(--fg);text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.42em}
+.top nav{display:flex;gap:clamp(18px, 3vw, 44px);font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+
+main{flex-grow:1;display:flex;flex-wrap:wrap;gap:clamp(56px, 8vw, 140px);padding-block:clamp(60px, 8vw, 120px) 80px}
+.intro{flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:40px}
+h1{margin:0;font-family:var(--display);font-weight:500;font-size:clamp(60px, 9vw, 148px);line-height:.88;letter-spacing:-.02em}
+h1 span{font-style:italic;color:var(--rose)}
+.intro p.lede{margin:0;max-width:440px;font-size:17px;line-height:1.6}
+dl{margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:28px 24px;border-top:1px solid var(--line);padding-top:28px}
+dl div{display:flex;flex-direction:column;gap:8px}
+dt{font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+dd{margin:0;font-size:16px}
+.mail{user-select:all}
+
+form{flex:1 1 440px;min-width:0;max-width:640px;display:flex;flex-direction:column;gap:36px}
+fieldset{margin:0;padding:0;border:0}
+legend{padding:0;margin-bottom:16px;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pill{position:relative}
+.pill input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.pill span{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--field);font-size:14px;transition:background-color .4s,color .4s,border-color .4s}
+.pill input:checked + span{background:var(--rose);border-color:var(--rose);color:var(--ink);font-weight:500}
+.pill input:focus-visible + span{outline:1px solid var(--rose);outline-offset:4px}
+.row{display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:36px 28px}
+.fl{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+.f{width:100%;background:transparent;border:0;border-bottom:1px solid var(--field);color:var(--fg);font:400 18px var(--body);letter-spacing:0;text-transform:none;padding:12px 0 14px;outline:none;border-radius:0;transition:border-color .4s}
+.f:focus{border-bottom-color:var(--rose)}
+.f::placeholder{color:var(--steel)}
+textarea.f{resize:vertical}
+.send{align-self:flex-start;min-height:56px;padding:0 36px;border:0;border-radius:999px;background:var(--rose);color:var(--ink);font:500 15px var(--body);letter-spacing:.06em;cursor:pointer;transition:background-color .5s}
+.send:hover{background:var(--fg)}
+.status{margin:0;font-size:14px;line-height:1.5;color:var(--rose)}
+.hp{position:absolute;left:-9999px}
+
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-block:28px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em}
+.foot .site{font-family:var(--display);font-style:italic;font-size:18px;color:var(--rose)}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+<script>
+// Always open this page at the top, unless the link points to a section (#…).
+(function () {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  function top() { if (!location.hash) window.scrollTo(0, 0); }
+  top();
+  window.addEventListener('load', top);
+  window.addEventListener('pageshow', top);
+})();
+</script>
+<header class="top g">
+  <a class="brand" href="./">BERTANI</a>
+  <nav aria-label="Main">
+    <a class="u" href="./#work">Work</a>
+    <a class="u" href="./#about">About</a>
+    <a class="u" href="services.html">Services</a>
+    <a class="u" href="contact.html" aria-current="page">Contact</a>
+  </nav>
+</header>
+
+<main class="g">
+  <div class="intro">
+    <p class="label in">(Contact)</p>
+    <h1 class="in">Let’s <span>talk.</span></h1>
+    <p class="lede in">A campaign, an event, a story that needs to be told well. Tell me what you have in mind.</p>
+    <dl class="in">
+      <div><dt>Email</dt><dd class="mail">hi@juliabertani.com</dd></div>
+      <div><dt>Based in</dt><dd>Dubai, UAE · GMT+4</dd></div>
+      <div><dt>Instagram</dt><dd><a class="u" href="https://www.instagram.com/bertaniju/" target="_blank" rel="noopener">@bertaniju</a></dd></div>
+      <div><dt>LinkedIn</dt><dd><a class="u" href="https://ae.linkedin.com/in/juliabertani" target="_blank" rel="noopener">/in/juliabertani</a></dd></div>
+    </dl>
+  </div>
+
+  <form id="contact-form" class="in" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" aria-label="Contact form">
+    <input type="hidden" name="form-name" value="contact">
+    <p class="hp"><label>Leave this empty <input name="bot-field" id="bot-field"></label></p>
+    <fieldset>
+      <legend>What’s it about?</legend>
+      <div class="pills">
+        <label class="pill"><input type="radio" name="type" value="Campaign" id="t-campaign" checked><span>Campaign</span></label>
+        <label class="pill"><input type="radio" name="type" value="Content & video" id="t-content"><span>Content &amp; video</span></label>
+        <label class="pill"><input type="radio" name="type" value="Event" id="t-event"><span>Event</span></label>
+        <label class="pill"><input type="radio" name="type" value="Brand" id="t-brand"><span>Brand</span></label>
+        <label class="pill"><input type="radio" name="type" value="Other" id="t-other"><span>Other</span></label>
+      </div>
+    </fieldset>
+    <div class="row">
+      <label class="fl" for="f-name">Name<input class="f" id="f-name" name="name" type="text" autocomplete="name" placeholder="Your name" required></label>
+      <label class="fl" for="f-email">Email<input class="f" id="f-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></label>
+    </div>
+    <label class="fl" for="f-company">Company<input class="f" id="f-company" name="company" type="text" autocomplete="organization" placeholder="Optional"></label>
+    <label class="fl" for="f-message">Message<textarea class="f" id="f-message" name="message" rows="4" placeholder="Tell me about the project, timing and goals" required></textarea></label>
+    <button class="send" type="submit">Send message →</button>
+    <p class="status" id="form-status" role="status" hidden></p>
+  </form>
+</main>
+
+<footer class="foot g">
+  <span>© 2026 Julia Bertani</span>
+  <span class="site">juliabertani.com</span>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+<script>
+(function () {
+  // On the live site (juliabertani.com on Netlify) the form posts for real.
+  // Anywhere else it is a preview, so nothing is sent.
+  var live = /(^|\.)juliabertani\.com$|\.netlify\.app$/.test(location.hostname);
+  var form = document.getElementById('contact-form');
+  var status = document.getElementById('form-status');
+  form.addEventListener('submit', function (e) {
+    if (live) return;
+    e.preventDefault();
+    status.textContent = 'Preview only: this form starts sending messages once the site is live on juliabertani.com.';
+    status.hidden = false;
+  });
+
+  if (!window.gsap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function start() {
+    if (window.SplitText) {
+      gsap.registerPlugin(SplitText);
+      var h = SplitText.create('h1', { type: 'chars', mask: 'chars' });
+      gsap.from(h.chars, { yPercent: 115, duration: 1.4, ease: 'expo.out', stagger: 0.05, delay: 0.1 });
+    }
+    gsap.from('.intro .in:not(h1), form.in', { opacity: 0, duration: 1.4, ease: 'power2.out', stagger: 0.12, delay: 0.5 });
+    gsap.from('dl > div', { opacity: 0, x: -16, duration: 1, ease: 'expo.out', stagger: 0.08, delay: 0.7 });
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+})();
+</script>
+</body>
+</html>

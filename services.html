@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Services — Julia Bertani</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Social media, content production and video editing packages by Julia Bertani, Dubai. Clear starting prices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&family=Inter+Tight:wght@300;400;500;600&display=swap">
+<style>
+/* Layout: intro → 3-minute brief form → social media plans → video editing → add-ons → how it works → terms */
+:root{
+  --bg:#222428; --bg2:#1B1D20; --fg:#F4F1EC; --rose:#DCC8C4; --steel:#8B9196; --line:#3E4247; --field:#4A4F55; --ink:#3F4448; --deep:#26292C;
+  --display:'Libre Bodoni', Georgia, 'Times New Roman', serif;
+  --body:'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --gl:max(clamp(20px, 4vw, 56px), env(safe-area-inset-left, 0px));
+  --gr:max(clamp(20px, 4vw, 56px), env(safe-area-inset-right, 0px));
+  --ease:cubic-bezier(.2,.7,.1,1);
+  color-scheme:dark;
+  padding-top:env(safe-area-inset-top, 0px); padding-bottom:env(safe-area-inset-bottom, 0px);
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--fg)}
+a:focus-visible,button:focus-visible{outline:1px solid var(--rose);outline-offset:6px}
+.g{padding-left:var(--gl);padding-right:var(--gr)}
+.u{position:relative;text-decoration:none;color:var(--fg)}
+.u::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.u:hover::after,.u:focus-visible::after,.u[aria-current]::after{transform:scaleX(1);transform-origin:left}
+.u[aria-current]::after{background:var(--rose)}
+.label{margin:0;font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;background:var(--rose);color:var(--ink);text-decoration:none;font:600 13px var(--body);letter-spacing:.06em;border:0;cursor:pointer;transition:background-color .4s}
+.btn:hover{background:var(--fg)}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--field)}
+.btn.ghost:hover{border-color:var(--rose);background:transparent}
+
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-block:26px}
+.brand{color:var(--fg);text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.42em}
+.top nav{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(18px, 3vw, 44px);font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+
+/* Intro */
+.intro{display:grid;grid-template-columns:repeat(12, minmax(0, 1fr));gap:32px clamp(16px, 2vw, 32px);padding-block:clamp(56px, 8vw, 120px) clamp(48px, 6vw, 80px)}
+.intro .label{grid-column:1 / -1}
+.intro h1{grid-column:1 / span 10;margin:0;font-family:var(--display);font-weight:500;font-size:clamp(54px, 8.4vw, 136px);line-height:.9;letter-spacing:-.02em}
+.intro h1 em{color:var(--rose)}
+.intro .lede{grid-column:7 / span 6;margin:0;font-size:18px;line-height:1.6;color:color-mix(in srgb, var(--fg) 88%, var(--bg))}
+.intro .ctas{grid-column:7 / span 6;display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:860px){.intro h1,.intro .lede,.intro .ctas{grid-column:1 / -1}}
+
+/* Market switch */
+.market{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:14px;background:color-mix(in srgb, var(--bg) 92%, transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-block:1px solid var(--line)}
+.market p{margin:0;font-size:13px;color:var(--steel)}
+.seg{display:inline-flex;padding:4px;border-radius:999px;border:1px solid var(--field)}
+.seg button{min-height:40px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--fg);font:500 13px var(--body);letter-spacing:.06em;cursor:pointer;transition:background-color .3s,color .3s}
+.seg button[aria-pressed="true"]{background:var(--rose);color:var(--ink)}
+
+/* Section heads */
+.sec{padding-block:clamp(64px, 8vw, 120px) 0}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 32px;border-top:1px solid var(--line);padding-top:24px;margin-bottom:clamp(28px, 4vw, 48px)}
+.sec-head h2{margin:10px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(40px, 5.4vw, 84px);line-height:.95}
+.sec-head h2 em{color:var(--rose)}
+.sec-head .note{margin:0;max-width:40ch;font-size:16px;line-height:1.55;color:color-mix(in srgb, var(--fg) 82%, var(--bg))}
+
+/* Plans */
+.plans{display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr));gap:clamp(16px, 2vw, 24px);align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;gap:22px;padding:clamp(26px, 3vw, 36px);border-radius:28px;background:var(--bg2);border:1px solid var(--line)}
+.plan.hl{background:var(--rose);color:var(--ink);border-color:var(--rose)}
+.plan .badge{position:absolute;top:22px;right:22px;padding:6px 12px;border-radius:999px;background:var(--ink);color:var(--fg);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+@media (max-width:520px){.plan .badge{position:static;align-self:flex-start;margin-bottom:-8px}}
+.plan h3{margin:0;font-family:var(--display);font-weight:500;font-size:clamp(36px, 3.4vw, 48px);line-height:1}
+.plan .for{margin:0;font-size:15px;line-height:1.5;min-height:3em;opacity:.85}
+.price{display:flex;flex-direction:column;gap:4px;padding-block:18px;border-block:1px solid color-mix(in srgb, currentColor 18%, transparent)}
+.price small{font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.price strong{font-family:var(--display);font-weight:500;font-size:clamp(38px, 3.6vw, 52px);line-height:1;font-variant-numeric:lining-nums}
+.price span{font-size:14px;opacity:.75}
+.plan ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.45;flex-grow:1}
+.plan li{display:grid;grid-template-columns:18px 1fr;gap:10px}
+.plan li::before{content:"✦";font-size:11px;line-height:1.9;color:var(--rose)}
+.plan.hl li::before{color:var(--ink)}
+.plan .btn{align-self:flex-start}
+.plan.hl .btn{background:var(--ink);color:var(--fg)}
+.plan.hl .btn:hover{background:var(--bg)}
+
+/* Editing table */
+.menu{border-top:1px solid var(--line)}
+.mrow{display:grid;grid-template-columns:minmax(0, 1fr) auto;gap:6px 24px;align-items:baseline;padding-block:22px;border-bottom:1px solid var(--line)}
+.mrow h3{margin:0;font-family:var(--display);font-weight:500;font-size:clamp(24px, 2.4vw, 32px)}
+.mrow p{grid-column:1;margin:0;font-size:15px;line-height:1.5;color:color-mix(in srgb, var(--fg) 78%, var(--bg))}
+.mrow .amt{grid-column:2;grid-row:1 / span 2;align-self:center;text-align:right;font-family:var(--display);font-size:clamp(24px, 2.4vw, 32px);white-space:nowrap}
+.mrow .amt small{display:block;font-family:var(--body);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--rose)}
+.two{display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr));gap:0 clamp(32px, 5vw, 80px)}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 230px), 1fr));gap:clamp(16px, 2vw, 24px);counter-reset:s}
+.step{display:flex;flex-direction:column;gap:14px;padding:28px;border-radius:24px;border:1px solid var(--line)}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--display);font-size:44px;line-height:1;color:var(--rose)}
+.step h3{margin:0;font-size:18px;font-weight:600}
+.step p{margin:0;font-size:15px;line-height:1.55;color:color-mix(in srgb, var(--fg) 80%, var(--bg))}
+
+/* Brief form */
+.brief{display:grid;grid-template-columns:repeat(12, minmax(0, 1fr));gap:40px clamp(16px, 2vw, 32px)}
+.brief .side{grid-column:1 / span 4;display:flex;flex-direction:column;gap:20px}
+.brief .side p{margin:0;font-size:17px;line-height:1.6}
+.brief .side .small{font-size:14px;color:var(--steel)}
+form{grid-column:6 / -1;display:flex;flex-direction:column;gap:34px;min-width:0}
+@media (max-width:960px){.brief .side,form{grid-column:1 / -1}}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+legend{padding:0;margin-bottom:14px;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pill{position:relative}
+.pill input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.pill span{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--field);font-size:14px;transition:background-color .3s,color .3s,border-color .3s}
+.pill input:checked + span{background:var(--rose);border-color:var(--rose);color:var(--ink);font-weight:500}
+.pill input:focus-visible + span{outline:1px solid var(--rose);outline-offset:4px}
+.row{display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:34px 28px}
+.fl{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+.f{width:100%;background:transparent;border:0;border-bottom:1px solid var(--field);color:var(--fg);font:400 18px var(--body);letter-spacing:0;text-transform:none;padding:12px 0 14px;outline:none;border-radius:0;transition:border-color .4s}
+.f:focus{border-bottom-color:var(--rose)}
+.f::placeholder{color:var(--steel)}
+textarea.f{resize:vertical}
+.hp{position:absolute;left:-9999px}
+.send{align-self:flex-start;min-height:56px;padding:0 36px}
+.result{display:none;flex-direction:column;gap:14px;padding:28px;border-radius:24px;background:var(--rose);color:var(--ink)}
+.result.show{display:flex}
+.result small{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.result strong{font-family:var(--display);font-weight:500;font-size:clamp(30px, 3vw, 42px);line-height:1.05}
+.result p{margin:0;font-size:15px;line-height:1.55}
+.result .pv{font-size:13px;opacity:.8}
+
+/* Terms */
+.terms{display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 240px), 1fr));gap:20px 40px;padding-block:28px 0}
+.terms div{display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.55;color:color-mix(in srgb, var(--fg) 80%, var(--bg))}
+.terms .k{font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
+
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:clamp(80px, 10vw, 140px);padding-block:28px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em}
+.foot .site{font-family:var(--display);font-style:italic;font-size:18px;color:var(--rose)}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<script>
+(function () {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (!location.hash) window.scrollTo(0, 0);
+})();
+</script>
+
+<header class="top g">
+  <a class="brand" href="./">BERTANI</a>
+  <nav aria-label="Main">
+    <a class="u" href="./#work">Work</a>
+    <a class="u" href="./#about">About</a>
+    <a class="u" href="services.html" aria-current="page">Services</a>
+    <a class="u" href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="intro g">
+    <p class="label" data-pt="(Serviços)">(Services)</p>
+    <h1 data-pt-html="Preços claros.<br>Trabalho <em>sob medida.</em>">Clear prices.<br><em>Tailored</em> work.</h1>
+    <p class="lede" data-pt="Social media, produção de conteúdo e edição de vídeo. Comece pelo diagnóstico de 3 minutos: ele me diz do que a sua marca precisa, e eu monto a proposta para você — sem reunião de apresentação. Os preços de cada pacote estão logo abaixo.">Social media, content production and video editing. Start with a 3-minute brief: it tells me what your brand needs, and I build the proposal around you — no discovery call needed. Prices for every package are right below.</p>
+    <div class="ctas">
+      <a class="btn" href="#brief" data-pt="Fazer o diagnóstico (3 min) →">Start the 3-min brief →</a>
+      <a class="btn ghost" href="#plans" data-pt="Ver pacotes">See packages</a>
+    </div>
+  </section>
+
+
+  <!-- Brief -->
+  <section id="brief" class="sec g">
+    <div class="sec-head">
+      <div>
+        <p class="label" data-pt="(Diagnóstico · 3 min)">(Brief · 3 min)</p>
+        <h2 data-pt-html="Me conta sobre a <em>sua marca</em>">Tell me about <em>your brand</em></h2>
+      </div>
+    </div>
+    <div class="brief">
+      <div class="side">
+        <p data-pt="Suas respostas me mostram onde a sua marca está hoje e onde ela quer chegar. Ao enviar, você já vê o pacote indicado, e em até 48 h recebe uma proposta feita para você.">Your answers show me where your brand is today and where it wants to go. Send it and you’ll see your recommended package right away, with a tailored proposal within 48 h.</p>
+        <p class="small"><a class="u" href="#plans" data-pt="Prefere ver os pacotes antes? Estão logo abaixo ↓">Rather see the packages first? They’re just below ↓</a></p>
+        <p class="small" data-pt="Prefere conversar direto? Escreva para hi@juliabertani.com.">Rather just talk? Write to hi@juliabertani.com.</p>
+      </div>
+
+      <form id="brief-form" name="brief" method="POST" data-netlify="true" netlify-honeypot="bot-field" aria-label="Brief form">
+        <input type="hidden" name="form-name" value="brief">
+        <input type="hidden" name="recommended" id="b-rec" value="">
+        <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
+
+        <div class="row">
+          <label class="fl" for="b-name"><span data-pt="Nome">Name</span><input class="f" id="b-name" name="name" type="text" autocomplete="name" placeholder="Your name" data-pt-ph="Seu nome" required></label>
+          <label class="fl" for="b-email"><span data-pt="E-mail">Email</span><input class="f" id="b-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" data-pt-ph="voce@empresa.com" required></label>
+        </div>
+        <div class="row">
+          <label class="fl" for="b-business"><span data-pt="Negócio">Business</span><input class="f" id="b-business" name="business" type="text" autocomplete="organization" placeholder="What you do" data-pt-ph="O que você faz" required></label>
+          <label class="fl" for="b-ig"><span>Instagram</span><input class="f" id="b-ig" name="instagram" type="text" placeholder="@yourbrand" data-pt-ph="@suamarca"></label>
+        </div>
+        <label class="fl" for="b-wa"><span data-pt="WhatsApp (opcional)">WhatsApp (optional)</span><input class="f" id="b-wa" name="whatsapp" type="tel" autocomplete="tel" placeholder="+971 …" data-pt-ph="+55 …"></label>
+
+        <fieldset>
+          <legend data-pt="Principal objetivo">Main goal</legend>
+          <div class="pills">
+            <label class="pill"><input type="radio" name="goal" value="Grow followers" required><span data-pt="Mais seguidores">Grow followers</span></label>
+            <label class="pill"><input type="radio" name="goal" value="Sell more"><span data-pt="Vender mais">Sell more</span></label>
+            <label class="pill"><input type="radio" name="goal" value="Revive the brand"><span data-pt="Reativar a marca">Revive the brand</span></label>
+            <label class="pill"><input type="radio" name="goal" value="Launch something"><span data-pt="Lançar algo">Launch something</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend data-pt="Redes">Platforms</legend>
+          <div class="pills">
+            <label class="pill"><input type="checkbox" name="platforms" value="Instagram"><span>Instagram</span></label>
+            <label class="pill"><input type="checkbox" name="platforms" value="TikTok"><span>TikTok</span></label>
+            <label class="pill"><input type="checkbox" name="platforms" value="Facebook"><span>Facebook</span></label>
+            <label class="pill"><input type="checkbox" name="platforms" value="LinkedIn"><span>LinkedIn</span></label>
+            <label class="pill"><input type="checkbox" name="platforms" value="YouTube"><span>YouTube</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend data-pt="O que você precisa">What you need</legend>
+          <div class="pills">
+            <label class="pill"><input type="radio" name="need" value="Full social media" required><span data-pt="Social media completo">Full social media</span></label>
+            <label class="pill"><input type="radio" name="need" value="Video editing only"><span data-pt="Só edição de vídeo">Video editing only</span></label>
+            <label class="pill"><input type="radio" name="need" value="Not sure"><span data-pt="Ainda não sei">Not sure yet</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend data-pt="Gravação">Filming</legend>
+          <div class="pills">
+            <label class="pill"><input type="radio" name="filming" value="I already film"><span data-pt="Eu já gravo">I already film</span></label>
+            <label class="pill"><input type="radio" name="filming" value="I need you to film"><span data-pt="Preciso que você grave">I need you to film</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend data-pt="Investimento mensal">Monthly budget</legend>
+          <div class="pills" id="budget">
+            <label class="pill"><input type="radio" name="budget" data-tier="1" required><span data-pt="Até AED 2.500">Up to AED 2,500</span></label>
+            <label class="pill"><input type="radio" name="budget" data-tier="2"><span>AED 2,500–4,500</span></label>
+            <label class="pill"><input type="radio" name="budget" data-tier="3"><span>AED 4,500–7,500</span></label>
+            <label class="pill"><input type="radio" name="budget" data-tier="4"><span>AED 7,500+</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend data-pt="Quando quer começar?">When do you want to start?</legend>
+          <div class="pills">
+            <label class="pill"><input type="radio" name="start" value="ASAP"><span data-pt="O quanto antes">As soon as possible</span></label>
+            <label class="pill"><input type="radio" name="start" value="This month"><span data-pt="Este mês">This month</span></label>
+            <label class="pill"><input type="radio" name="start" value="Next month"><span data-pt="Mês que vem">Next month</span></label>
+            <label class="pill"><input type="radio" name="start" value="Just researching"><span data-pt="Só pesquisando">Just researching</span></label>
+          </div>
+        </fieldset>
+
+        <label class="fl" for="b-pain"><span data-pt="O que mais te incomoda hoje nas suas redes?">What bothers you most about your social media today?</span><textarea class="f" id="b-pain" name="pain" rows="3" placeholder="Optional, but it helps a lot" data-pt-ph="Opcional, mas ajuda muito"></textarea></label>
+
+        <button class="btn send" type="submit" data-pt="Enviar e ver meu pacote →">Send and see my package →</button>
+
+        <div class="result" id="result" role="status" aria-live="polite">
+          <small data-pt="Seu ponto de partida">Your starting point</small>
+          <strong id="r-pkg"></strong>
+          <p id="r-why"></p>
+          <p data-pt="Vou analisar o seu perfil e te mandar uma proposta personalizada em até 48 h.">I’ll review your profile and send you a tailored proposal within 48 h.</p>
+          <p class="pv" id="r-preview" hidden></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Social media plans -->
+  <section id="plans" class="sec g">
+    <div class="sec-head">
+      <div>
+        <p class="label" data-pt="(01 · Mensal)">(01 · Monthly)</p>
+        <h2 data-pt-html="Gestão de <em>social media</em>">Social media <em>management</em></h2>
+      </div>
+      <p class="note" data-pt="Estratégia, conteúdo e publicação, mês a mês. Nos planos Growth e Premium eu vou até você e gravo o conteúdo.">Strategy, content and publishing, month after month. On Growth and Premium I come to you and film the content myself.</p>
+    </div>
+    <div class="plans">
+      <article class="plan rv">
+        <h3 data-pt="Essencial">Essential</h3>
+        <p class="for" data-pt="Para marcas que precisam de presença constante e bem-feita no Instagram.">For brands that need a consistent, well-made presence on Instagram.</p>
+        <div class="price">
+          <small data-pt="A partir de">From</small>
+          <strong>AED 2,500</strong>
+          <span data-pt="por mês">per month</span>
+        </div>
+        <ul>
+          <li data-pt="1 rede (Instagram)">1 platform (Instagram)</li>
+          <li data-pt="12 posts por mês: 8 estáticos ou carrosséis + 4 reels">12 posts a month: 8 statics or carousels + 4 reels</li>
+          <li data-pt="Calendário de conteúdo mensal">Monthly content calendar</li>
+          <li data-pt="Legendas e agendamento">Captions and scheduling</li>
+          <li data-pt="Relatório mensal">Monthly report</li>
+        </ul>
+        <a class="btn ghost" href="#brief" data-plan="Essential" data-pt="Quero este →">Choose Essential →</a>
+      </article>
+
+      <article class="plan hl rv">
+        <span class="badge" data-pt="Recomendado">Recommended</span>
+        <h3 data-pt="Crescimento">Growth</h3>
+        <p class="for" data-pt="Para quem quer crescer de verdade: mais vídeo, mais presença e alguém cuidando da comunidade.">For brands ready to grow: more video, more presence and someone looking after the community.</p>
+        <div class="price">
+          <small data-pt="A partir de">From</small>
+          <strong>AED 4,500</strong>
+          <span data-pt="por mês">per month</span>
+        </div>
+        <ul>
+          <li data-pt="2 redes (ex.: Instagram + TikTok)">2 platforms (e.g. Instagram + TikTok)</li>
+          <li data-pt="16 posts por mês: 8 estáticos ou carrosséis + 8 reels">16 posts a month: 8 statics or carousels + 8 reels</li>
+          <li data-pt="Stories 3x por semana">Stories 3x a week</li>
+          <li data-pt="Respostas a comentários e DMs (horário comercial)">Comments and DMs answered (business hours)</li>
+          <li data-pt="1 meia diária de gravação por mês">1 half-day shoot a month</li>
+          <li data-pt="Relatório + reunião mensal">Report + monthly call</li>
+        </ul>
+        <a class="btn" href="#brief" data-plan="Growth" data-pt="Quero este →">Choose Growth →</a>
+      </article>
+
+      <article class="plan rv">
+        <h3>Premium</h3>
+        <p class="for" data-pt="Para marcas que querem tudo resolvido: conteúdo, anúncios e estratégia em um só lugar.">For brands that want it all handled: content, ads and strategy in one place.</p>
+        <div class="price">
+          <small data-pt="A partir de">From</small>
+          <strong>AED 7,500</strong>
+          <span data-pt="por mês">per month</span>
+        </div>
+        <ul>
+          <li data-pt="3 redes">3 platforms</li>
+          <li data-pt="20+ posts por mês: 8 estáticos ou carrosséis + 12 reels">20+ posts a month: 8 statics or carousels + 12 reels</li>
+          <li data-pt="Stories diários">Daily stories</li>
+          <li data-pt="Respostas a comentários e DMs">Comments and DMs answered</li>
+          <li data-pt="2 meias diárias de gravação por mês">2 half-day shoots a month</li>
+          <li data-pt="Gestão de anúncios (verba paga à parte)">Paid ads management (ad budget paid separately)</li>
+          <li data-pt="Revisão de estratégia a cada trimestre">Quarterly strategy review</li>
+        </ul>
+        <a class="btn ghost" href="#brief" data-plan="Premium" data-pt="Quero este →">Choose Premium →</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- Video editing -->
+  <section id="editing" class="sec g">
+    <div class="sec-head">
+      <div>
+        <p class="label" data-pt="(02 · Avulso ou pacote)">(02 · One-off or packs)</p>
+        <h2 data-pt-html="Edição de <em>vídeo</em>">Video <em>editing</em></h2>
+      </div>
+      <p class="note" data-pt="Você manda o material bruto, eu devolvo pronto para postar: cortes, legendas, trilha e capa. 2 rodadas de ajustes por vídeo.">You send the raw footage, I send it back ready to post: cuts, captions, music and cover. 2 rounds of revisions per video.</p>
+    </div>
+    <div class="two">
+      <div class="menu">
+        <div class="mrow rv">
+          <h3 data-pt="Reel simples">Simple reel</h3>
+          <p data-pt="Até 60 s. Cortes, legendas, trilha e capa.">Up to 60 s. Cuts, captions, music and cover.</p>
+          <div class="amt">AED 250<small data-pt="por vídeo">per video</small></div>
+        </div>
+        <div class="mrow rv">
+          <h3 data-pt="Reel avançado">Advanced reel</h3>
+          <p data-pt="Motion graphics, legendas animadas e gancho roteirizado.">Motion graphics, animated captions and a scripted hook.</p>
+          <div class="amt">AED 400<small data-pt="por vídeo">per video</small></div>
+        </div>
+        <div class="mrow rv">
+          <h3 data-pt="Vídeo longo para YouTube">Long-form YouTube video</h3>
+          <p data-pt="Até 10 min. Cortes, legendas, trilha e thumbnail.">Up to 10 min. Cuts, captions, music and thumbnail.</p>
+          <div class="amt">AED 800+<small data-pt="por vídeo">per video</small></div>
+        </div>
+      </div>
+      <div class="menu">
+        <div class="mrow rv">
+          <h3 data-pt="Pack 4 reels">4-reel pack</h3>
+          <p data-pt="1 por semana. Ideal para começar.">One a week. A good place to start.</p>
+          <div class="amt">AED 900<small data-pt="por mês">per month</small></div>
+        </div>
+        <div class="mrow rv">
+          <h3 data-pt="Pack 8 reels">8-reel pack</h3>
+          <p data-pt="2 por semana. Ritmo para crescer.">Two a week. The pace for growth.</p>
+          <div class="amt">AED 1,700<small data-pt="por mês">per month</small></div>
+        </div>
+        <div class="mrow rv">
+          <h3 data-pt="Pack 12 reels">12-reel pack</h3>
+          <p data-pt="3 por semana. Para quem já grava muito.">Three a week. For brands that film a lot.</p>
+          <div class="amt">AED 2,500<small data-pt="por mês">per month</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Add-ons -->
+  <section class="sec g">
+    <div class="sec-head">
+      <div>
+        <p class="label" data-pt="(03 · Extras)">(03 · Add-ons)</p>
+        <h2 data-pt-html="Para <em>somar</em>">On <em>top</em></h2>
+      </div>
+      <p class="note" data-pt="Adicione a qualquer pacote.">Add to any package.</p>
+    </div>
+    <div class="menu">
+      <div class="mrow rv">
+        <h3 data-pt="Meia diária de gravação">Half-day shoot</h3>
+        <p data-pt="Até 4 h no seu espaço em Dubai, com equipamento.">Up to 4 h at your location in Dubai, kit included.</p>
+        <div class="amt">AED 1,000+<small data-pt="por sessão">per session</small></div>
+      </div>
+      <div class="mrow rv">
+        <h3 data-pt="Diária de gravação">Full-day shoot</h3>
+        <p data-pt="Até 8 h. Para lançamentos, eventos e campanhas.">Up to 8 h. For launches, events and campaigns.</p>
+        <div class="amt">AED 2,000+<small data-pt="por sessão">per session</small></div>
+      </div>
+      <div class="mrow rv">
+        <h3 data-pt="Entrega em 24 h">24-hour delivery</h3>
+        <p data-pt="Quando o vídeo não pode esperar.">When the video can’t wait.</p>
+        <div class="amt">+30%<small data-pt="por vídeo">per video</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" class="sec g">
+    <div class="sec-head">
+      <div>
+        <p class="label" data-pt="(Como funciona)">(How it works)</p>
+        <h2 data-pt-html="Sem reunião <em>às cegas</em>">No meetings <em>in the dark</em></h2>
+      </div>
+      <p class="note" data-pt="Você já sabe o preço antes de falar comigo. A conversa serve para fechar os detalhes, não para começar do zero.">You know the price before we speak. Our call is for the details, not for starting from scratch.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><h3 data-pt="Faça o diagnóstico">Fill in the brief</h3><p data-pt="3 minutos, quase tudo de múltipla escolha. Você já vê na hora o pacote indicado.">3 minutes, mostly multiple choice. You see the recommended package right away.</p></div>
+      <div class="step rv"><h3 data-pt="Receba a proposta">Get your proposal</h3><p data-pt="Em até 48 h eu analiso o seu perfil e mando uma proposta com observações sobre a sua marca.">Within 48 h I review your profile and send a proposal with notes on your brand.</p></div>
+      <div class="step rv"><h3 data-pt="20 minutos e começamos">20 minutes and we start</h3><p data-pt="Uma chamada curta para ajustar detalhes. Aí é só começar.">A short call to fine-tune the details. Then we get going.</p></div>
+    </div>
+  </section>
+
+
+  <!-- Terms -->
+  <section class="sec g">
+    <div class="sec-head">
+      <div>
+        <p class="label" data-pt="(Combinados)">(Good to know)</p>
+      </div>
+    </div>
+    <div class="terms">
+      <div><span class="k" data-pt="Preços">Prices</span><span data-pt="Os valores são pontos de partida. A proposta final depende do escopo da sua marca.">Prices are starting points. Your final proposal depends on your brand’s scope.</span></div>
+      <div><span class="k" data-pt="Contrato">Commitment</span><span data-pt="Planos de social media têm mínimo de 3 meses, pagos mês a mês, antecipados.">Social media plans run for a minimum of 3 months, paid monthly in advance.</span></div>
+      <div><span class="k" data-pt="Ajustes">Revisions</span><span data-pt="2 rodadas de ajustes por peça. Rodadas extras são cobradas à parte.">2 rounds of revisions per piece. Extra rounds are billed separately.</span></div>
+      <div><span class="k" data-pt="Anúncios">Ads</span><span data-pt="A verba de anúncios é paga direto às plataformas e não está incluída.">Ad budget is paid directly to the platforms and isn’t included.</span></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot g">
+  <span>© 2026 Julia Bertani</span>
+  <span class="site">juliabertani.com</span>
+</footer>
+
+<script src="i18n.js"></script>
+<script>
+(function () {
+  var pt = window.__lang === 'pt';
+  // Page text: Portuguese versions live on each element (data-pt / data-pt-html / data-pt-ph).
+  if (pt) {
+    document.documentElement.lang = 'pt';
+    document.querySelectorAll('[data-pt]').forEach(function (el) { el.textContent = el.getAttribute('data-pt'); });
+    document.querySelectorAll('[data-pt-html]').forEach(function (el) { el.innerHTML = el.getAttribute('data-pt-html'); });
+    document.querySelectorAll('[data-pt-ph]').forEach(function (el) { el.setAttribute('placeholder', el.getAttribute('data-pt-ph')); });
+    document.title = 'Serviços — Julia Bertani';
+  }
+
+  // Budget values are sent in AED
+  var body = document.body;
+  ['Up to AED 2,500', 'AED 2,500–4,500', 'AED 4,500–7,500', 'AED 7,500+'].forEach(function (v, i) {
+    var inp = document.querySelector('#budget input[data-tier="' + (i + 1) + '"]'); if (inp) inp.value = v;
+  });
+
+  // "Choose" buttons pre-select the matching budget in the brief
+  var planTier = { Essential: '2', Growth: '3', Premium: '4' };
+  document.querySelectorAll('[data-plan]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var t = planTier[a.getAttribute('data-plan')];
+      var inp = document.querySelector('#budget input[data-tier="' + t + '"]'); if (inp) inp.checked = true;
+      var full = document.querySelector('input[name="need"][value="Full social media"]'); if (full) full.checked = true;
+    });
+  });
+
+  // Smooth in-page scrolling
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var el = document.querySelector(a.getAttribute('href')); if (!el) return;
+      e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Recommendation
+  function recommend() {
+    var need = (document.querySelector('input[name="need"]:checked') || {}).value;
+    var tierEl = document.querySelector('#budget input:checked');
+    var tier = tierEl ? +tierEl.getAttribute('data-tier') : 2;
+    var T = pt ? {
+      edit: ['Pack 4 reels', 'Pack 8 reels', 'Pack 12 reels', 'Pack 12 reels'],
+      editWhy: 'Você já tem o material: eu cuido da edição, no ritmo que cabe no seu investimento.',
+      plans: ['Essencial', 'Essencial', 'Crescimento', 'Premium'],
+      why: ['Um bom começo: presença constante no Instagram. Se o orçamento estiver apertado, um pack de reels também pode ser o primeiro passo.',
+            'Presença constante e bem-feita no Instagram, com 4 reels por mês.',
+            'Mais vídeo, mais redes e alguém cuidando da sua comunidade.',
+            'Conteúdo, anúncios e estratégia, tudo num lugar só.']
+    } : {
+      edit: ['4-reel pack', '8-reel pack', '12-reel pack', '12-reel pack'],
+      editWhy: 'You already have the footage: I take care of the editing, at a pace that fits your budget.',
+      plans: ['Essential', 'Essential', 'Growth', 'Premium'],
+      why: ['A solid start: a consistent presence on Instagram. If the budget is tight, a reel pack can also be a first step.',
+            'A consistent, well-made presence on Instagram, with 4 reels a month.',
+            'More video, more platforms and someone looking after your community.',
+            'Content, ads and strategy, all in one place.']
+    };
+    if (need === 'Video editing only') return { pkg: T.edit[tier - 1], why: T.editWhy };
+    return { pkg: T.plans[tier - 1], why: T.why[tier - 1] };
+  }
+
+  var form = document.getElementById('brief-form');
+  var live = /(^|\.)juliabertani\.com$|\.netlify\.app$/.test(location.hostname);
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var r = recommend();
+    document.getElementById('b-rec').value = r.pkg;
+    document.getElementById('r-pkg').textContent = r.pkg;
+    document.getElementById('r-why').textContent = r.why;
+    var res = document.getElementById('result'), pv = document.getElementById('r-preview');
+    function show() { res.classList.add('show'); res.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    if (!live) {
+      pv.textContent = pt ? 'Prévia: este formulário passa a enviar as respostas quando o site estiver no ar em juliabertani.com.' : 'Preview only: this form starts sending answers once the site is live on juliabertani.com.';
+      pv.hidden = false; show(); return;
+    }
+    var data = new URLSearchParams(new FormData(form)).toString();
+    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data })
+      .then(function (res2) { if (!res2.ok) throw new Error(); show(); form.querySelector('.send').disabled = true; })
+      .catch(function () { pv.textContent = pt ? 'Não consegui enviar. Tente de novo ou escreva para hi@juliabertani.com.' : 'That didn’t send. Please try again or write to hi@juliabertani.com.'; pv.hidden = false; show(); });
+  });
+
+  // Gentle reveal on scroll
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.rv').forEach(function (el, i) { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
+  } else document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('in'); });
+})();
+</script>
+</body>
+</html>

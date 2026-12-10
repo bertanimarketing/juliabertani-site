@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laerccio D’lima — Julia Bertani</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Case study: Instagram content planning, capturing and editing for fight coach Laerccio D’lima in Dubai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&family=Inter+Tight:wght@300;400;500;600&display=swap">
+<style>
+/* Layout: header → title + facts → typographic hero (the idea) → challenge → content lines → process → goals → next */
+
+/* Layout: header → title + facts → hero render → what I did → timeline of four steps (why, before, stand, on the day) → numbers → next */
+:root{
+  --bg:#222428; --bg2:#1B1D20; --fg:#F4F1EC; --rose:#DCC8C4; --steel:#8B9196; --line:#3E4247; --ink:#3F4448;
+  --display:'Libre Bodoni', Georgia, 'Times New Roman', serif;
+  --body:'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --gl:max(clamp(20px, 4vw, 56px), env(safe-area-inset-left, 0px));
+  --gr:max(clamp(20px, 4vw, 56px), env(safe-area-inset-right, 0px));
+  color-scheme:dark;
+  padding-top:env(safe-area-inset-top, 0px); padding-bottom:env(safe-area-inset-bottom, 0px);
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--fg)}
+a:focus-visible{outline:1px solid var(--rose);outline-offset:6px}
+img{display:block;max-width:100%;height:auto}
+.g{padding-left:var(--gl);padding-right:var(--gr)}
+.label{margin:0;font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
+.u{position:relative;text-decoration:none;color:var(--fg)}
+.u::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.u:hover::after,.u:focus-visible::after,.u[aria-current]::after{transform:scaleX(1);transform-origin:left}
+.u[aria-current]::after{background:var(--rose)}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border-radius:999px;background:var(--rose);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.06em;transition:background-color .4s}
+.pill:hover{background:var(--fg)}
+.pill.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.pill.ghost:hover{border-color:var(--rose);background:transparent}
+
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-block:26px}
+.brand{color:var(--fg);text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.42em}
+.top nav{display:flex;gap:clamp(18px, 3vw, 44px);font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+
+/* Title */
+.head{padding-block:clamp(56px, 8vw, 120px) clamp(40px, 5vw, 64px);display:flex;flex-direction:column;gap:32px}
+.head .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px}
+h1{margin:0;font-family:var(--display);font-weight:500;font-size:clamp(72px, 14vw, 220px);line-height:.84;letter-spacing:-.025em}
+h1 em{color:var(--rose)}
+.lede{margin:0;max-width:30ch;font-family:var(--display);font-size:clamp(22px, 2.2vw, 32px);line-height:1.25}
+dl.facts{margin:0;display:grid;grid-template-columns:repeat(auto-fit, minmax(170px, 1fr));gap:24px;border-top:1px solid var(--line);padding-top:24px}
+dl.facts div{display:flex;flex-direction:column;gap:8px}
+dt{font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
+dd{margin:0;font-size:16px;line-height:1.45}
+
+.hero{margin:0;border-radius:32px;overflow:hidden;background:var(--bg2)}
+.hero img{width:100%;max-height:82vh;object-fit:cover}
+
+/* What I did */
+.did{padding-block:clamp(100px, 12vw, 180px);display:grid;grid-template-columns:repeat(12, minmax(0, 1fr));gap:40px clamp(16px, 2vw, 32px)}
+.did .label{grid-column:1 / -1}
+.did h2{grid-column:1 / span 10;margin:0;font-family:var(--display);font-weight:400;font-size:clamp(36px, 5vw, 80px);line-height:1.05}
+.did h2 em{color:var(--rose)}
+.chips{grid-column:6 / -1;display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.chips li{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font-size:14px}
+.chips li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rose)}
+@media (max-width:860px){.did h2,.chips{grid-column:1 / -1}}
+
+/* Steps */
+.step{display:grid;grid-template-columns:repeat(12, minmax(0, 1fr));gap:32px clamp(16px, 2vw, 32px);padding-block:clamp(56px, 7vw, 100px);border-top:1px solid var(--line)}
+.step .num{grid-column:1 / span 2;margin:0;font-family:var(--display);font-size:clamp(48px, 5vw, 80px);line-height:.9;color:var(--rose)}
+.step .copy{grid-column:3 / span 6;display:flex;flex-direction:column;gap:18px}
+.step .when{grid-column:10 / -1;justify-self:end;text-align:right}
+.step h3{margin:0;font-family:var(--display);font-weight:500;font-size:clamp(36px, 4vw, 64px);line-height:1}
+.step h3 em{color:var(--rose)}
+.step p{margin:0;font-size:18px;line-height:1.6;max-width:56ch}
+.step .media{grid-column:1 / -1}
+@media (max-width:860px){.step .num,.step .copy,.step .when{grid-column:1 / -1;justify-self:start;text-align:left}}
+
+
+/* Facts + Instagram button */
+.factrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px 48px;border-top:1px solid var(--line);padding-top:24px}
+.factrow dl.facts{border-top:0;padding-top:0;flex:1 1 520px;grid-template-columns:repeat(auto-fit, minmax(170px, 240px))}
+/* Typographic hero */
+.tyhero{position:relative;overflow:hidden;isolation:isolate;border-radius:32px;background:#111214;color:var(--fg);padding:clamp(40px, 7vw, 112px);display:flex;flex-direction:column;gap:32px;min-height:min(70vh, 640px);justify-content:space-between}
+.tyhero p{margin:0}
+.tyhero .tybg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 60%;filter:grayscale(1) brightness(.32) contrast(1.1)}
+.tyhero .big i{color:var(--rose)}
+.tyhero .row,.tyhero .label{color:var(--fg)}
+.tyhero .big{font-family:var(--display);font-weight:500;font-size:clamp(44px, 7vw, 120px);line-height:1;letter-spacing:-.02em;max-width:14ch}
+.tyhero .big i{font-weight:500}
+.tyhero .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
+/* Content lines */
+.lines{border-top:1px solid var(--line)}
+.ln{display:grid;grid-template-columns:repeat(12, minmax(0, 1fr));gap:12px 32px;align-items:baseline;padding-block:22px;border-bottom:1px solid var(--line)}
+.ln h4{grid-column:1 / span 9;margin:0;font-family:var(--display);font-weight:500;font-size:clamp(26px, 2.6vw, 38px);line-height:1.1}
+.ln p{grid-column:6 / span 5;margin:0;font-size:17px;line-height:1.5}
+.ln span{grid-column:10 / -1;justify-self:end;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
+@media (max-width:760px){.ln h4,.ln p,.ln span{grid-column:1 / -1;justify-self:start}}
+@media (max-width:860px){.did,.step,.ln{grid-template-columns:minmax(0, 1fr)}}
+/* Process */
+.proc{display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:16px}
+.pc{border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px;background:var(--bg2);border:1px solid var(--line)}
+.pc b{font-family:var(--display);font-weight:400;font-size:44px;line-height:1;color:var(--rose)}
+.pc h4{margin:0;font-family:var(--display);font-weight:500;font-size:28px}
+.pc p{margin:0;font-size:15px;line-height:1.55}
+.pc.on{background:var(--rose);border-color:var(--rose);color:var(--ink)}
+.pc.on b{color:var(--ink)}
+/* Goals */
+.words .stat strong{font-size:clamp(34px, 3.2vw, 50px);overflow-wrap:anywhere}
+.goals{display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:16px}
+/* Numbers */
+.nums{padding-block:clamp(80px, 10vw, 140px);display:flex;flex-direction:column;gap:clamp(32px, 4vw, 56px);border-top:1px solid var(--line)}
+.nums h2{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(40px, 5vw, 76px)}
+.nums h2 em{color:var(--rose)}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:16px}
+.stat{border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px;min-height:200px;justify-content:space-between}
+.stat strong{font-family:var(--display);font-weight:500;font-size:clamp(52px, 5vw, 76px);line-height:.9;letter-spacing:-.02em}
+.stat span{font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;line-height:1.5}
+.s1{background:var(--rose);color:var(--ink)} .s2{background:var(--fg);color:var(--ink)} .s3{background:var(--steel);color:#26292C} .s4{background:var(--bg2);color:var(--fg);border:1px solid var(--line)}
+.note{margin:0;max-width:72ch;font-size:14px;line-height:1.6;color:color-mix(in srgb, var(--fg) 82%, var(--bg))}
+.note a{color:var(--rose)}
+
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px;padding-block:clamp(80px, 10vw, 140px);border-top:1px solid var(--line)}
+.next p{margin:0;max-width:16ch;font-family:var(--display);font-weight:500;font-size:clamp(44px, 6vw, 96px);line-height:.95;letter-spacing:-.02em}
+.next p em{color:var(--rose)}
+.next .acts{display:flex;flex-wrap:wrap;gap:12px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:24px;border-top:1px solid var(--line);font-size:12px;letter-spacing:.1em}
+</style>
+</head>
+<body>
+<script>
+// Always open this page at the top, unless the link points to a section (#…).
+(function () {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  function top() { if (!location.hash) window.scrollTo(0, 0); }
+  top();
+  window.addEventListener('load', top);
+  window.addEventListener('pageshow', top);
+})();
+</script>
+<header class="top g">
+  <a class="brand" href="./">BERTANI</a>
+  <nav aria-label="Main">
+    <a class="u" href="./#work" aria-current="page">Work</a>
+    <a class="u" href="./#about">About</a>
+    <a class="u" href="services.html">Services</a>
+    <a class="u" href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="head g" aria-label="Laerccio D’lima">
+    <p class="label">(Case · Content)</p>
+    <div class="row">
+      <h1>Laerccio <em>D’lima</em></h1>
+      <p class="lede">Taking a fight coach’s Instagram beyond the Brazilian bubble, in Dubai.</p>
+    </div>
+    <div class="factrow">
+      <dl class="facts">
+        <div><dt>Client</dt><dd>Laerccio D’lima, personal trainer and fight coach, Dubai</dd></div>
+        <div><dt>My role</dt><dd>Content planning, capturing and editing</dd></div>
+        <div><dt>Status</dt><dd>Ongoing, 2026</dd></div>
+      </dl>
+      <a class="pill" href="https://www.instagram.com/laercciodelima/" target="_blank" rel="noopener">@laercciodelima →</a>
+    </div>
+  </section>
+
+  <section class="g" aria-label="The idea">
+    <div class="tyhero">
+      <img class="tybg" src="bts-laercio-camera.jpg" alt="" width="1080" height="1920">
+      <p class="label">(The idea)</p>
+      <p class="big">Every video has to <i>teach</i>, <i>impress</i> or <i>connect.</i></p>
+      <div class="row"><span>Teach → reach</span><span>Impress → shares</span><span>Connect → new clients</span></div>
+    </div>
+  </section>
+
+  <section class="did g" aria-label="The challenge">
+    <p class="label">(The challenge)</p>
+    <h2>A coach who built his career in the UAE, with an audience still <em>back in Brazil.</em></h2>
+    <ul class="chips">
+      <li>More interaction</li>
+      <li>More reach in Dubai</li>
+      <li>More clients</li>
+    </ul>
+  </section>
+
+  <div class="g">
+    <section class="step" aria-label="Content lines">
+      <p class="num">01</p>
+      <div class="copy">
+        <h3>Five lines of <em>content</em></h3>
+        <p>After auditing the profile and the trends in the niche, I built the strategy around five content lines.</p>
+      </div>
+      <p class="label when">Planning</p>
+      <div class="media lines">
+        <div class="ln"><h4>Quick technique</h4><span>Reach</span></div>
+        <div class="ln"><h4>Training that impresses</h4><span>Reach</span></div>
+        <div class="ln"><h4>Clients and results</h4><span>New clients</span></div>
+        <div class="ln"><h4>Behind the scenes in Dubai</h4><span>Connection</span></div>
+        <div class="ln"><h4>Interaction</h4><span>Engagement</span></div>
+      </div>
+    </section>
+
+    <section class="step" aria-label="How it works">
+      <p class="num">02</p>
+      <div class="copy">
+        <h3>I film, edit and deliver. <em>He posts.</em></h3>
+        <p>He keeps training and teaching as usual. I follow the routine and turn the day into content.</p>
+      </div>
+      <p class="label when">Production</p>
+      <div class="media proc">
+        <div class="pc"><b>01</b><h4>Planning</h4><p>Scripts and a monthly calendar, approved before filming.</p></div>
+        <div class="pc"><b>02</b><h4>Shoot days</h4><p>I go to the gym and capture the month’s content in a few hours.</p></div>
+        <div class="pc"><b>03</b><h4>Editing</h4><p>Cuts, on-screen text in English and Portuguese, cover and sound for every video.</p></div>
+        <div class="pc on"><b>04</b><h4>Ready to post</h4><p>Video, caption, hashtags and the best day and time for each post.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="nums g" aria-label="What we measure">
+    <p class="label">(What we measure)</p>
+    <h2>Reach, interaction, and the one that matters: <em>new clients.</em></h2>
+    <div class="grid4 words">
+      <div class="stat s1"><strong>Reach</strong><span>Views and accounts reached outside Brazil</span></div>
+      <div class="stat s2"><strong>Interaction</strong><span>Saves, shares, comments and replies</span></div>
+      <div class="stat s3"><strong>Growth</strong><span>New followers each month</span></div>
+      <div class="stat s4"><strong>Clients</strong><span>Messages and bookings from Instagram</span></div>
+    </div>
+    <p class="note">Follow the work live on <a href="https://www.instagram.com/laercciodelima/" target="_blank" rel="noopener">@laercciodelima</a>.</p>
+  </section>
+
+  <section class="next g" aria-label="Next">
+    <p>Need content that <em>works?</em></p>
+    <div class="acts">
+      <a class="pill ghost" href="./#work">← All work</a>
+      <a class="pill" href="contact.html">Let’s talk →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot g">
+  <span>© 2026 Julia Bertani</span>
+  <span>Content created for Laerccio D’lima.</span>
+</footer>
+<script src="i18n.js"></script>
+</body>
+</html>

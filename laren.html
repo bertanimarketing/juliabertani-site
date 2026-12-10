@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laren — Julia Bertani</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Case study: the 2026 company profile for Laren International Real Estate. New identity, storytelling and slide design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@700&display=swap">
+<style>
+/* Layout: header → title + facts → cover hero → the brief → before/after slider → five steps (identity, story + deck reel, awards, map, future) → numbers → next */
+:root{
+  --bg:#222428; --bg2:#1B1D20; --fg:#F4F1EC; --rose:#DCC8C4; --steel:#8B9196; --line:#3E4247; --ink:#3F4448;
+  --display:'Libre Bodoni', Georgia, 'Times New Roman', serif;
+  --body:'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --gl:max(clamp(20px, 4vw, 56px), env(safe-area-inset-left, 0px));
+  --gr:max(clamp(20px, 4vw, 56px), env(safe-area-inset-right, 0px));
+  color-scheme:dark;
+  padding-top:env(safe-area-inset-top, 0px); padding-bottom:env(safe-area-inset-bottom, 0px);
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--fg)}
+a:focus-visible{outline:1px solid var(--rose);outline-offset:6px}
+img{display:block;max-width:100%;height:auto}
+.g{padding-left:var(--gl);padding-right:var(--gr)}
+.label{margin:0;font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
+.u{position:relative;text-decoration:none;color:var(--fg)}
+.u::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.u:hover::after,.u:focus-visible::after,.u[aria-current]::after{transform:scaleX(1);transform-origin:left}
+.u[aria-current]::after{background:var(--rose)}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border-radius:999px;background:var(--rose);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.06em;transition:background-color .4s}
+.pill:hover{background:var(--fg)}
+.pill.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.pill.ghost:hover{border-color:var(--rose);background:transparent}
+
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-block:26px}
+.brand{color:var(--fg);text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.42em}
+.top nav{display:flex;gap:clamp(18px, 3vw, 44px);font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+
+/* Title */
+.head{padding-block:clamp(56px, 8vw, 120px) clamp(40px, 5vw, 64px);display:flex;flex-direction:column;gap:32px}
+.head .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px}
+h1{margin:0;font-family:var(--display);font-weight:500;font-size:clamp(72px, 14vw, 220px);line-height:.84;letter-spacing:-.025em}
+h1 em{color:var(--rose)}
+.lede{margin:0;max-width:30ch;font-family:var(--display);font-size:clamp(22px, 2.2vw, 32px);line-height:1.25}
+dl.facts{margin:0;display:grid;grid-template-columns:repeat(auto-fit, minmax(170px, 1fr));gap:24px;border-top:1px solid var(--line);padding-top:24px}
+dl.facts div{display:flex;flex-direction:column;gap:8px}
+dt{font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
+dd{margin:0;font-size:16px;line-height:1.45}
+
+.hero{margin:0;border-radius:32px;overflow:hidden;background:var(--bg2)}
+.hero img{width:100%;max-height:82vh;object-fit:cover}
+
+/* What I did */
+.did{padding-block:clamp(100px, 12vw, 180px);display:grid;grid-template-columns:repeat(12, minmax(0, 1fr));gap:40px clamp(16px, 2vw, 32px)}
+.did .label{grid-column:1 / -1}
+.did h2{grid-column:1 / span 10;margin:0;font-family:var(--display);font-weight:400;font-size:clamp(36px, 5vw, 80px);line-height:1.05}
+.did h2 em{color:var(--rose)}
+.chips{grid-column:6 / -1;display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.chips li{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font-size:14px}
+.chips li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rose)}
+@media (max-width:860px){.did h2,.chips{grid-column:1 / -1}}
+
+/* Steps */
+.step{display:grid;grid-template-columns:repeat(12, minmax(0, 1fr));gap:32px clamp(16px, 2vw, 32px);padding-block:clamp(56px, 7vw, 100px);border-top:1px solid var(--line)}
+.step .num{grid-column:1 / span 2;margin:0;font-family:var(--display);font-size:clamp(48px, 5vw, 80px);line-height:.9;color:var(--rose)}
+.step .copy{grid-column:3 / span 6;display:flex;flex-direction:column;gap:18px}
+.step .when{grid-column:10 / -1;justify-self:end;text-align:right}
+.step h3{margin:0;font-family:var(--display);font-weight:500;font-size:clamp(36px, 4vw, 64px);line-height:1}
+.step h3 em{color:var(--rose)}
+.step p{margin:0;font-size:18px;line-height:1.6;max-width:56ch}
+.step .media{grid-column:1 / -1}
+@media (max-width:860px){.step .num,.step .copy,.step .when{grid-column:1 / -1;justify-self:start;text-align:left}}
+
+
+/* Facts + Instagram button */
+.factrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px 48px;border-top:1px solid var(--line);padding-top:24px}
+.factrow dl.facts{border-top:0;padding-top:0;flex:1 1 520px;grid-template-columns:repeat(auto-fit, minmax(170px, 240px))}
+/* Typographic hero */
+.tyhero{position:relative;overflow:hidden;isolation:isolate;border-radius:32px;background:#111214;color:var(--fg);padding:clamp(40px, 7vw, 112px);display:flex;flex-direction:column;gap:32px;min-height:min(70vh, 640px);justify-content:space-between}
+.tyhero p{margin:0}
+.tyhero .tybg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 60%;filter:grayscale(1) brightness(.32) contrast(1.1)}
+.tyhero .big i{color:var(--rose)}
+.tyhero .row,.tyhero .label{color:var(--fg)}
+.tyhero .big{font-family:var(--display);font-weight:500;font-size:clamp(44px, 7vw, 120px);line-height:1;letter-spacing:-.02em;max-width:14ch}
+.tyhero .big i{font-weight:500}
+.tyhero .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
+/* Content lines */
+.lines{border-top:1px solid var(--line)}
+.ln{display:grid;grid-template-columns:repeat(12, minmax(0, 1fr));gap:12px 32px;align-items:baseline;padding-block:22px;border-bottom:1px solid var(--line)}
+.ln h4{grid-column:1 / span 9;margin:0;font-family:var(--display);font-weight:500;font-size:clamp(26px, 2.6vw, 38px);line-height:1.1}
+.ln p{grid-column:6 / span 5;margin:0;font-size:17px;line-height:1.5}
+.ln span{grid-column:10 / -1;justify-self:end;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
+@media (max-width:760px){.ln h4,.ln p,.ln span{grid-column:1 / -1;justify-self:start}}
+@media (max-width:860px){.did,.step,.ln{grid-template-columns:minmax(0, 1fr)}}
+/* Process */
+.proc{display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:16px}
+.pc{border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px;background:var(--bg2);border:1px solid var(--line)}
+.pc b{font-family:var(--display);font-weight:400;font-size:44px;line-height:1;color:var(--rose)}
+.pc h4{margin:0;font-family:var(--display);font-weight:500;font-size:28px}
+.pc p{margin:0;font-size:15px;line-height:1.55}
+.pc.on{background:var(--rose);border-color:var(--rose);color:var(--ink)}
+.pc.on b{color:var(--ink)}
+/* Goals */
+.words .stat strong{font-size:clamp(34px, 3.2vw, 50px);overflow-wrap:anywhere}
+.goals{display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:16px}
+/* Numbers */
+.nums{padding-block:clamp(80px, 10vw, 140px);display:flex;flex-direction:column;gap:clamp(32px, 4vw, 56px);border-top:1px solid var(--line)}
+.nums h2{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(40px, 5vw, 76px)}
+.nums h2 em{color:var(--rose)}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:16px}
+.stat{border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px;min-height:200px;justify-content:space-between}
+.stat strong{font-family:var(--display);font-weight:500;font-size:clamp(52px, 5vw, 76px);line-height:.9;letter-spacing:-.02em}
+.stat span{font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;line-height:1.5}
+.s1{background:var(--rose);color:var(--ink)} .s2{background:var(--fg);color:var(--ink)} .s3{background:var(--steel);color:#26292C} .s4{background:var(--bg2);color:var(--fg);border:1px solid var(--line)}
+.note{margin:0;max-width:72ch;font-size:14px;line-height:1.6;color:color-mix(in srgb, var(--fg) 82%, var(--bg))}
+.note a{color:var(--rose)}
+
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px;padding-block:clamp(80px, 10vw, 140px);border-top:1px solid var(--line)}
+.next p{margin:0;max-width:16ch;font-family:var(--display);font-weight:500;font-size:clamp(44px, 6vw, 96px);line-height:.95;letter-spacing:-.02em}
+.next p em{color:var(--rose)}
+.next .acts{display:flex;flex-wrap:wrap;gap:12px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:24px;border-top:1px solid var(--line);font-size:12px;letter-spacing:.1em}
+
+
+/* Laren */
+.lr-hero{margin:0;border-radius:32px;overflow:hidden;background:#032248;position:relative}
+.lr-hero img{width:100%;height:auto}
+.lr-hero figcaption{position:absolute;right:20px;bottom:20px;padding:8px 14px;border-radius:999px;background:color-mix(in srgb, #032248 70%, transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#d1b48c}
+.cmpwrap{padding-block:clamp(80px, 10vw, 140px);display:flex;flex-direction:column;gap:clamp(24px, 3vw, 40px);border-top:1px solid var(--line)}
+.cmphead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
+.cmphead h2{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(40px, 5vw, 76px);line-height:1.02}
+.cmphead h2 em{color:var(--rose)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{min-height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg);font:500 13px/1 var(--body);letter-spacing:.06em;cursor:pointer;transition:background-color .3s,border-color .3s,color .3s}
+.tabs button:hover{border-color:var(--rose)}
+.tabs button[aria-selected="true"]{background:var(--rose);border-color:var(--rose);color:var(--ink)}
+.cmp{position:relative;margin:0;border-radius:28px;overflow:hidden;aspect-ratio:16/9;background:#032248;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:ew-resize}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .bef{clip-path:inset(0 calc(100% - var(--p, 50%)) 0 0)}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--p, 50%);width:2px;margin-left:-1px;background:var(--fg);pointer-events:none}
+.cmp .knob{position:absolute;top:50%;left:var(--p, 50%);width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--fg);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.cmp .tg{position:absolute;top:18px;padding:8px 14px;border-radius:999px;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;pointer-events:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.cmp .tg.b{left:18px;background:rgba(27,29,32,.7);color:var(--fg)}
+.cmp .tg.a{right:18px;background:var(--rose);color:var(--ink)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp.fading img{opacity:0}
+.cmp img{transition:opacity .35s}
+.cmpfoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:15px;line-height:1.5}
+.cmpfoot p{margin:0;max-width:60ch}
+.cmpfoot span{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
+.reel{overflow:hidden;border-radius:22px;-webkit-mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent)}
+.reel .track{display:flex;gap:14px;width:max-content;animation:reel 60s linear infinite}
+.reel:hover .track{animation-play-state:paused}
+.reel figure{margin:0;width:clamp(280px, 34vw, 520px);aspect-ratio:16/9;border-radius:16px;overflow:hidden;flex:none;background:#032248;transition:transform .6s var(--ease, cubic-bezier(.2,.7,.1,1))}
+.reel figure:hover{transform:translateY(-6px)}
+.reel img{width:100%;height:100%;object-fit:cover}
+@keyframes reel{to{transform:translateX(calc(-50% - 7px))}}
+@media (prefers-reduced-motion:reduce){.reel .track{animation:none}.reel{overflow-x:auto}}
+.lr-duo{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:12px}
+.lr-duo figure{margin:0;border-radius:22px;overflow:hidden;background:#032248;position:relative}
+.lr-duo img{width:100%;height:100%;object-fit:cover}
+.lr-duo figcaption{position:absolute;left:16px;bottom:16px;padding:7px 12px;border-radius:999px;background:rgba(27,29,32,.72);font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+.lr-duo figcaption.on{background:var(--rose);color:var(--ink)}
+.lr-sq figure{aspect-ratio:1/1}
+@media (max-width:760px){.lr-duo{grid-template-columns:minmax(0, 1fr)}}
+.sw{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:12px}
+.sw div{border-radius:18px;padding:22px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.sw b{font-family:var(--display);font-weight:500;font-size:24px;letter-spacing:0;text-transform:none}
+.sw .type{font-family:'Inter','Inter Tight',system-ui,sans-serif}
+.sw .type b{font-family:'Inter','Inter Tight',system-ui,sans-serif;font-weight:700;font-size:44px;line-height:1}
+@media (max-width:760px){.sw{grid-template-columns:repeat(2, minmax(0, 1fr))}}
+.spread{margin:0;border-radius:22px;overflow:hidden;background:#032248}
+.spread img{width:100%;height:auto}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.7,.1,1),transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<script>
+(function () {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  function top() { if (!location.hash) window.scrollTo(0, 0); }
+  top(); window.addEventListener('load', top); window.addEventListener('pageshow', top);
+})();
+</script>
+<header class="top g">
+  <a class="brand" href="./">BERTANI</a>
+  <nav aria-label="Main">
+    <a class="u" href="./#work" aria-current="page">Work</a>
+    <a class="u" href="./#about">About</a>
+    <a class="u" href="services.html">Services</a>
+    <a class="u" href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="head g" aria-label="Laren">
+    <p class="label">(Case · Presentations &amp; Branding)</p>
+    <div class="row">
+      <h1>La<em>ren</em></h1>
+      <p class="lede">A company profile rebuilt from the inside: a new identity, a clearer story and fewer words per slide.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Client</dt><dd>Laren International Real Estate</dd></div>
+      <div><dt>Year</dt><dd>2026</dd></div>
+      <div><dt>My role</dt><dd>Concept, storytelling, copy, slide design and image editing</dd></div>
+      <div><dt>Delivered</dt><dd>21-slide company profile, in Portuguese</dd></div>
+    </dl>
+  </section>
+
+  <section class="g" aria-label="The cover">
+    <figure class="lr-hero rv"><img src="laren-after-cover.jpg" alt="Cover slide: Investimentos com propósito, over the Dubai skyline" width="1600" height="900"></figure>
+  </section>
+
+  <section class="did g" aria-label="The brief">
+    <p class="label">(The brief)</p>
+    <h2 class="rv">The deck had to sell <em>a country</em> before it could sell a broker.</h2>
+  </section>
+
+  <section class="cmpwrap g" aria-label="Before and after">
+    <div class="cmphead">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <p class="label">(Before / After)</p>
+        <h2>Same company. <em>New</em> presence.</h2>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Choose a slide">
+        <button type="button" role="tab" aria-selected="true" data-b="laren-before-cover.jpg" data-a="laren-after-cover.jpg" data-n="From a centred title on a generic background to a photo, a promise and the new gold.">Cover</button>
+        <button type="button" role="tab" aria-selected="false" data-b="laren-before-mapa.jpg" data-a="laren-after-trajetoria.jpg" data-n="A list of fairs became a map.">The map</button>
+        <button type="button" role="tab" aria-selected="false" data-b="laren-before-premios.jpg" data-a="laren-after-premios-1.jpg" data-n="Every award, together on one shelf.">Awards</button>
+      </div>
+    </div>
+    <figure class="cmp rv" style="--p:50%">
+      <img class="aft" src="laren-after-cover.jpg" alt="After: the new slide" width="1600" height="900">
+      <img class="bef" src="laren-before-cover.jpg" alt="Before: the old slide" width="1600" height="900">
+      <span class="tg b">Before</span><span class="tg a">After</span>
+      <span class="bar"></span><span class="knob" aria-hidden="true">↔</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
+    </figure>
+    <div class="cmpfoot"><p class="cmpnote">From a centred title on a generic background to a photo, a promise and the new gold.</p><span>Drag to compare</span></div>
+  </section>
+
+  <section class="cmpwrap g" aria-label="The deck">
+    <div class="cmphead">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <p class="label">(The deck)</p>
+        <h2>One idea <em>per slide.</em></h2>
+      </div>
+    </div>
+    <div class="reel" aria-label="Slides from the deck"><div class="track"><figure><img src="laren-after-cover.jpg" alt="Cover slide: Investimentos com propósito, over the Dubai skyline" loading="lazy" width="1600" height="900"></figure><figure><img src="laren-after-origem.jpg" alt="Our story slide: Começamos como investidores" loading="lazy" width="1600" height="900"></figure><figure><img src="laren-after-trajetoria.jpg" alt="World map slide with every country Laren has visited" loading="lazy" width="1600" height="900"></figure><figure><img src="laren-after-sil.jpg" alt="SIL Portugal 2026 slide" loading="lazy" width="1600" height="900"></figure><figure><img src="laren-after-premios-1.jpg" alt="Awards slide with trophies on a drawn shelf" loading="lazy" width="1600" height="900"></figure><figure><img src="laren-after-goldenvisa.jpg" alt="Golden Visa slide: 10 years of residence" loading="lazy" width="1600" height="900"></figure><figure><img src="laren-after-diferenca.jpg" alt="The Laren difference slide, eight reasons" loading="lazy" width="1600" height="900"></figure><figure><img src="laren-after-projetos.jpg" alt="Future projects slide: Wynn Al Marjan and Disney Abu Dhabi" loading="lazy" width="1600" height="900"></figure><figure aria-hidden="true"><img src="laren-after-cover.jpg" alt="" loading="lazy" width="1600" height="900"></figure><figure aria-hidden="true"><img src="laren-after-origem.jpg" alt="" loading="lazy" width="1600" height="900"></figure><figure aria-hidden="true"><img src="laren-after-trajetoria.jpg" alt="" loading="lazy" width="1600" height="900"></figure><figure aria-hidden="true"><img src="laren-after-sil.jpg" alt="" loading="lazy" width="1600" height="900"></figure><figure aria-hidden="true"><img src="laren-after-premios-1.jpg" alt="" loading="lazy" width="1600" height="900"></figure><figure aria-hidden="true"><img src="laren-after-goldenvisa.jpg" alt="" loading="lazy" width="1600" height="900"></figure><figure aria-hidden="true"><img src="laren-after-diferenca.jpg" alt="" loading="lazy" width="1600" height="900"></figure><figure aria-hidden="true"><img src="laren-after-projetos.jpg" alt="" loading="lazy" width="1600" height="900"></figure></div></div>
+  </section>
+
+  <section class="nums g" aria-label="In numbers">
+    <h2>In <em>numbers</em></h2>
+    <div class="grid4">
+      <div class="stat s1"><strong>21</strong><span>slides</span></div>
+      <div class="stat s2"><strong>9</strong><span>countries on the map</span></div>
+      <div class="stat s3"><strong>8</strong><span>awards retouched</span></div>
+      <div class="stat s4"><strong>2026</strong><span>market data, updated</span></div>
+    </div>
+  </section>
+
+  <section class="next g" aria-label="Next">
+    <p>Need a deck that <em>sells?</em></p>
+    <div class="acts">
+      <a class="pill ghost" href="./#work">← All work</a>
+      <a class="pill" href="contact.html">Let’s talk →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot g">
+  <span>© 2026 Julia Bertani</span>
+  <span>Made for Laren International Real Estate, 2026.</span>
+</footer>
+<script src="i18n.js"></script>
+<script>
+(function () {
+  // Reveal on scroll
+  var els = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -10% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  } else els.forEach(function (el) { el.classList.add('in'); });
+
+  // Before / after slider
+  var cmp = document.querySelector('.cmp'), range = cmp.querySelector('input'), bef = cmp.querySelector('.bef'), aft = cmp.querySelector('.aft'), note = document.querySelector('.cmpnote');
+  function set(v) { cmp.style.setProperty('--p', v + '%'); }
+  range.addEventListener('input', function () { set(range.value); });
+  // Pointer drag anywhere on the image (also works where range thumbs are awkward)
+  var drag = false;
+  function at(e) { var r = cmp.getBoundingClientRect(); var v = Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)); range.value = v; set(v); }
+  cmp.addEventListener('pointerdown', function (e) { drag = true; at(e); });
+  window.addEventListener('pointermove', function (e) { if (drag) at(e); });
+  window.addEventListener('pointerup', function () { drag = false; });
+  // A short hint sweep the first time the slider shows
+  var hinted = false;
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    new IntersectionObserver(function (es, o) { if (es[0].isIntersecting && !hinted) { hinted = true; o.disconnect(); sweep(); } }, { threshold: .6 }).observe(cmp);
+  }
+  function sweep() { var t0 = null; function f(t) { if (!t0) t0 = t; var k = (t - t0) / 1600; if (k > 1) { set(50); range.value = 50; return; } var v = 50 + Math.sin(k * Math.PI * 2) * 22; set(v); requestAnimationFrame(f); } requestAnimationFrame(f); }
+  // Tabs swap the pair
+  var tabs = document.querySelectorAll('.tabs button');
+  tabs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      tabs.forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+      cmp.classList.add('fading');
+      setTimeout(function () {
+        bef.src = b.dataset.b; aft.src = b.dataset.a;
+        note.textContent = (window.__t ? window.__t(b.dataset.n) : b.dataset.n);
+        range.value = 50; set(50);
+        var n = 0; function done() { if (++n >= 2) cmp.classList.remove('fading'); }
+        [bef, aft].forEach(function (im) { if (im.complete) done(); else im.onload = im.onerror = done; });
+      }, 300);
+    });
+  });
+  // Preload the other pairs
+  tabs.forEach(function (b) { [b.dataset.b, b.dataset.a].forEach(function (s) { var i = new Image(); i.src = s; }); });
+})();
+</script>
+</body>
+</html>
