@@ -4,4 +4,4 @@ Portfolio site of Julia Bertani (BERTANI). Static HTML, no build step: every pag
 
 - `i18n.js` holds the EN → PT translations (English is in the HTML).
 - `edits.html` is the video editing gallery. Add Instagram links in the `VIDEOS` list near the bottom of the file.
-- The contact form uses Netlify Forms.
+- Hosted on GitHub Pages (`CNAME` = juliabertani.com). The contact form sends through FormSubmit to hi@juliabertani.com.

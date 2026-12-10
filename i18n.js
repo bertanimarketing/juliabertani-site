@@ -156,6 +156,10 @@
     'Send message →': 'Enviar mensagem →', 'Leave this empty': 'Deixe em branco',
 
 
+    'Thank you! Your message was sent. I’ll reply soon.': 'Obrigada! Sua mensagem foi enviada. Respondo em breve.',
+    'Something went wrong. Please email me at hi@juliabertani.com.': 'Algo deu errado. Me escreva em hi@juliabertani.com.',
+    'Preview only: this form starts sending messages once the site is live on juliabertani.com.': 'Só prévia: este formulário começa a enviar mensagens quando o site estiver no ar em juliabertani.com.',
+
     // Staccato
     '(Case · Branding)': '(Caso · Branding)',
     'Creating an advertising agency from scratch: name, concept and visual identity.': 'Criando uma agência de publicidade do zero: nome, conceito e identidade visual.',

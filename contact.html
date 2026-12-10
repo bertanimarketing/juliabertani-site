@@ -106,9 +106,8 @@ textarea.f{resize:vertical}
     </dl>
   </div>
 
-  <form id="contact-form" class="in" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" aria-label="Contact form">
-    <input type="hidden" name="form-name" value="contact">
-    <p class="hp"><label>Leave this empty <input name="bot-field" id="bot-field"></label></p>
+  <form id="contact-form" class="in" name="contact" method="POST" action="https://formsubmit.co/hi@juliabertani.com" aria-label="Contact form">
+    <p class="hp"><label>Leave this empty <input name="_honey" id="bot-field"></label></p>
     <fieldset>
       <legend>What’s it about?</legend>
       <div class="pills">
@@ -140,16 +139,26 @@ textarea.f{resize:vertical}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
 <script>
 (function () {
-  // On the live site (juliabertani.com on Netlify) the form posts for real.
-  // Anywhere else it is a preview, so nothing is sent.
-  var live = /(^|\.)juliabertani\.com$|\.netlify\.app$/.test(location.hostname);
+  // On the live site (juliabertani.com, hosted on GitHub Pages) the form sends through FormSubmit
+  // to hi@juliabertani.com. Anywhere else it is a preview, so nothing is sent.
+  var live = /(^|\.)juliabertani\.com$|\.github\.io$/.test(location.hostname);
+  var t = window.__t || function (x) { return x; };
   var form = document.getElementById('contact-form');
   var status = document.getElementById('form-status');
+  function say(msg) { status.textContent = t(msg); status.hidden = false; }
   form.addEventListener('submit', function (e) {
-    if (live) return;
     e.preventDefault();
-    status.textContent = 'Preview only: this form starts sending messages once the site is live on juliabertani.com.';
-    status.hidden = false;
+    if (!live) { say('Preview only: this form starts sending messages once the site is live on juliabertani.com.'); return; }
+    if (form.elements._honey.value) return;
+    var btn = form.querySelector('.send'); btn.disabled = true;
+    var data = new FormData(form);
+    data.append('_subject', 'New message from juliabertani.com');
+    data.append('_template', 'table');
+    data.append('_captcha', 'false');
+    fetch('https://formsubmit.co/ajax/hi@juliabertani.com', { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); say('Thank you! Your message was sent. I’ll reply soon.'); })
+      .catch(function () { say('Something went wrong. Please email me at hi@juliabertani.com.'); })
+      .then(function () { btn.disabled = false; });
   });
 
   if (!window.gsap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
