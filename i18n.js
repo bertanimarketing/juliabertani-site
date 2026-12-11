@@ -57,7 +57,7 @@
     'Always starting something': 'Sempre começando algo', 'new.': 'novo.',
 
     // SIL
-    '(Case · Event)': '(Caso · Evento)',
+    '(Laren — Event)': '(Laren — Evento)',
     'Taking Dubai to Lisbon: Laren International Real Estate at Portugal’s biggest real estate fair.':
       'Levando Dubai a Lisboa: a Laren International Real Estate na maior feira imobiliária de Portugal.',
     'SIL — Salão Imobiliário de Portugal, FIL Lisbon': 'SIL — Salão Imobiliário de Portugal, FIL Lisboa',
@@ -175,7 +175,7 @@
     'one message': 'uma mensagem',
     'Each spot speaks to a different investor, at the time they are watching.': 'Cada comercial fala com um investidor diferente, no horário em que ele está assistindo.',
     'On set, Lisbon, April 2026.': 'No set, Lisboa, abril de 2026.',
-    '(Case · TV campaign)': '(Caso · Campanha de TV)',
+    '(Laren — TV campaign)': '(Laren — Campanha de TV)',
     'A TV campaign that brought Dubai into the living rooms of Portuguese speakers across Europe.': 'Uma campanha de TV que levou Dubai para a sala de quem fala português em toda a Europa.',
     'Channel': 'Canal',
     'Campaign direction, from strategy and scripts to the studio': 'Direção da campanha, da estratégia e dos roteiros ao estúdio',
