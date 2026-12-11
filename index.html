@@ -238,7 +238,7 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--rose);outline-offse
   <nav aria-label="Main">
     <a class="u" href="#work">Work</a>
     <a class="u" href="#about">About</a>
-    <a class="u" href="#art">Photos</a>
+    <!-- Photos link hidden until the photo album is ready: <a class="u" href="#art">Photos</a> -->
     <a class="u" href="services.html">Services</a>
     <a class="u" href="contact.html">Contact</a>
   </nav>
@@ -335,6 +335,17 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--rose);outline-offse
     </div>
   </section>
 
+  <section class="work bts g" aria-label="Behind the scenes" style="padding-bottom:clamp(40px, 5vw, 72px)">
+    <div class="work-head">
+      <h2 class="reveal">Behind the <em>scenes</em></h2>
+      <span class="label">Tap to watch</span>
+    </div>
+    <div class="stories" aria-label="Behind the scenes stories">
+      <button class="st" type="button" data-story="0"><span class="ring"><img src="sil-banner.jpg" alt=""></span>SIL 2026</button>
+      <button class="st" type="button" data-story="1"><span class="ring"><img src="bts-laercio-camera.jpg" alt="" style="object-position:50% 70%"></span>Laerccio D’lima</button>
+    </div>
+  </section>
+
   <section class="stack g" aria-label="On brief and off brief">
     <article class="bc bc-on" style="--i:0">
       <h2 class="split"><span>On</span><span>brief</span></h2>
@@ -356,20 +367,12 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--rose);outline-offse
 
   <section id="work" class="work g" aria-label="Selected work">
     <div class="work-head">
-      <h2 class="reveal">Behind the <em>scenes</em></h2>
-      <span class="label">Tap to watch</span>
-    </div>
-    <div class="stories" aria-label="Behind the scenes stories">
-      <button class="st" type="button" data-story="0"><span class="ring"><img src="sil-banner.jpg" alt=""></span>SIL 2026</button>
-      <button class="st" type="button" data-story="1"><span class="ring"><img src="bts-laercio-camera.jpg" alt="" style="object-position:50% 70%"></span>Laerccio D’lima</button>
-    </div>
-    <div class="work-head">
       <h2 class="reveal">Selected <em>work</em></h2>
       <span class="label">(05)</span>
     </div>
     <div class="grid">
       <a class="card" href="laren.html">
-        <div class="pic"><div class="base c-steel" style="background:#032248"><img src="laren-card.jpg" alt="The new Laren company profile cover, with the Burj Khalifa" loading="lazy" style="object-position:50% 50%"></div><div class="over"><span>Laren International Real Estate</span><strong>Company Profile 2026</strong><span>View case →</span></div></div>
+        <div class="pic"><div class="base c-steel" style="background:#032248"><img src="laren-card.jpg" alt="Cover of the new Laren company profile, with the Laren logo" loading="lazy" style="object-position:50% 50%"></div><div class="over"><span>Laren International Real Estate</span><strong>Company Profile 2026</strong><span>View case →</span></div></div>
         <div class="meta"><h3>Laren</h3><span>Presentations · Branding</span></div>
       </a>
       <a class="card" href="sil.html">
@@ -391,7 +394,7 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--rose);outline-offse
     </div>
   </section>
 
-  <section id="art" class="art g" aria-label="Photo album">
+  <section id="art" class="art g" aria-label="Photo album" hidden style="display:none">
     <div class="art-head">
       <div>
         <p class="label">(Snapshots)</p>
