@@ -167,12 +167,9 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--rose);outline-offse
 .rows{border-top:1px solid var(--line)}
 .brow{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(12, minmax(0, 1fr));gap:16px 32px;align-items:baseline;padding-block:clamp(28px, 3.4vw, 48px);border-bottom:1px solid var(--line);transition:color .6s var(--ease)}
 .brow::before{content:"";position:absolute;inset:0 calc(-1 * var(--gr)) 0 calc(-1 * var(--gl));z-index:-1;background:var(--rose);transform:scaleY(0);transform-origin:50% 100%;transition:transform .7s var(--ease)}
-.brow:hover{color:var(--ink)}
-.brow:hover::before{transform:scaleY(1)}
 .brow h3{grid-column:1 / span 6;margin:0;font-family:var(--display);font-weight:500;font-size:clamp(40px, 5.6vw, 88px);line-height:.95;letter-spacing:-.01em;transition:transform .7s var(--ease)}
-.brow:hover h3{transform:translateX(16px)}
 .brow h3 em{color:var(--rose);transition:color .6s}
-.brow:hover h3 em{color:var(--ink)}
+@media (hover:hover){.brow:hover{color:var(--ink)}.brow:hover::before{transform:scaleY(1)}.brow:hover h3{transform:translateX(16px)}.brow:hover h3 em{color:var(--ink)}}
 .brow p{grid-column:8 / -1;margin:0;font-size:17px;line-height:1.6;max-width:46ch}
 @media (max-width:860px){.brow{grid-template-columns:minmax(0, 1fr)}.brow h3,.brow p{grid-column:1 / -1}}
 
@@ -704,7 +701,8 @@ var STORIES = [
 
     // What I bring: rows slide in from the side
     gsap.utils.toArray('.brow').forEach(function (r, i) {
-      gsap.from(r.children, { x: function (k) { return k ? 40 : -60; }, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.08,
+      var wide = window.matchMedia('(min-width: 900px)').matches;
+      gsap.from(r.children, { x: function (k) { return wide ? (k ? 40 : -60) : 0; }, y: wide ? 0 : 24, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.08,
         scrollTrigger: { trigger: r, start: 'top 88%', once: true } });
     });
 

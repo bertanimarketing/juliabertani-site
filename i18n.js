@@ -151,7 +151,7 @@
     // Contact
     '(Contact)': '(Contato)', 'Let’s': 'Vamos', 'talk.': 'conversar.',
     'A campaign, an event, a story that needs to be told well. Tell me what you have in mind.': 'Uma campanha, um evento, uma história que precisa ser bem contada. Me conta o que você tem em mente.',
-    'Dubai, UAE · GMT+4': 'Dubai, EAU · GMT+4', 'What’s it about?': 'Sobre o que é?', 'Campaign': 'Campanha',
+    'Dubai, UAE · GMT+4': 'Dubai, EAU · GMT+4', 'Location': 'Localização', 'What’s it about?': 'Sobre o que é?', 'Campaign': 'Campanha',
     'Content & video': 'Conteúdo e vídeo', 'Other': 'Outro', 'Name': 'Nome', 'Company': 'Empresa', 'Message': 'Mensagem',
     'Send message →': 'Enviar mensagem →', 'Leave this empty': 'Deixe em branco',
 
@@ -244,7 +244,8 @@
   });
   function storageOk() { try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); return true; } catch (e) { return false; } }
   var st = document.createElement('style');
-  st.textContent = '.lang{min-height:32px;padding:0 12px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:600 11px/1 "Inter Tight",system-ui,sans-serif;letter-spacing:.16em;cursor:pointer}.lang:hover{background:rgba(244,241,236,.12)}';
+  st.textContent = 'html,body{overflow-x:clip}@media (max-width:760px){.top{flex-wrap:wrap;row-gap:14px}.top nav{flex-wrap:wrap;gap:12px 16px;font-size:11px;letter-spacing:.1em}}' +
+    '.lang{min-height:32px;padding:0 12px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:600 11px/1 "Inter Tight",system-ui,sans-serif;letter-spacing:.16em;cursor:pointer}.lang:hover{background:rgba(244,241,236,.12)}';
   document.head.appendChild(st);
 
   // Without storage the choice can't survive a reload, so switch in place instead.
