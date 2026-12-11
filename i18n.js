@@ -11,7 +11,7 @@
     // Home
     'Portfolio — 2026': 'Portfólio — 2026',
     'Marketing · Campaigns · Content': 'Marketing · Campanhas · Conteúdo',
-    'Latest case': 'Último caso', 'SIL 2026, Lisbon': 'SIL 2026, Lisboa',
+    'Latest case': 'Último caso', 'Latest project': 'Último projeto', 'Click to see it': 'Clique para ver', 'SIL 2026, Lisbon': 'SIL 2026, Lisboa',
     'Move to reveal': 'Mova para revelar',
     '(Message from Julia)': '(Mensagem da Julia)',
     'I’m Brazilian. At 21 I moved to Dubai, with a bachelor’s degree in Advertising and a technical diploma in Marketing, and started over from zero: a new country, a new language and a whole adult life to build.':
