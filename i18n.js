@@ -230,6 +230,22 @@
   window.__lang = lang;
   window.__t = function (s) { return lang === 'pt' && s && PT[s] ? PT[s] : s; };
 
+  // On phones the menu folds behind a three-dot button.
+  document.querySelectorAll('.top').forEach(function (top) {
+    var nav = top.querySelector('nav'); if (!nav) return;
+    var m = document.createElement('button');
+    m.type = 'button'; m.className = 'menu-btn';
+    m.setAttribute('aria-label', lang === 'pt' ? 'Abrir menu' : 'Open menu');
+    m.setAttribute('aria-expanded', 'false');
+    m.innerHTML = '<i></i><i></i><i></i>';
+    m.addEventListener('click', function () {
+      var open = top.classList.toggle('open');
+      m.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) { top.classList.remove('open'); m.setAttribute('aria-expanded', 'false'); } });
+    top.insertBefore(m, nav);
+  });
+
   // The switch button in the header: shows the language you can switch to.
   document.querySelectorAll('.top nav').forEach(function (nav) {
     var b = document.createElement('button');
@@ -244,7 +260,11 @@
   });
   function storageOk() { try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); return true; } catch (e) { return false; } }
   var st = document.createElement('style');
-  st.textContent = 'html,body{overflow-x:clip}@media (max-width:760px){.top{flex-wrap:wrap;row-gap:14px}.top nav{flex-wrap:wrap;gap:12px 16px;font-size:11px;letter-spacing:.1em}}' +
+  st.textContent = 'html,body{overflow-x:clip}.menu-btn{display:none}' +
+    '@media (max-width:760px){.top{flex-wrap:wrap}.menu-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;width:44px;height:44px;margin-right:-10px;border:0;background:transparent;color:inherit;cursor:pointer}' +
+    '.menu-btn i{width:5px;height:5px;border-radius:50%;background:currentColor}.top.open .menu-btn i{display:none}.top.open .menu-btn::after{content:"\\2715";font-size:18px;line-height:1}' +
+    '.top nav{display:none !important;width:100%;flex-direction:column;align-items:flex-start !important;gap:20px !important;padding:20px 0 8px;font-size:15px !important}' +
+    '.top.open nav{display:flex !important}.top.open{background:#222428;mix-blend-mode:normal !important}}' +
     '.lang{min-height:32px;padding:0 12px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:600 11px/1 "Inter Tight",system-ui,sans-serif;letter-spacing:.16em;cursor:pointer}.lang:hover{background:rgba(244,241,236,.12)}';
   document.head.appendChild(st);
 
