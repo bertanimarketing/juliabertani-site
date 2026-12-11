@@ -14,8 +14,8 @@
     'Latest case': 'Último caso', 'Latest project': 'Último projeto', 'Click to see it': 'Clique para ver', 'SIL 2026, Lisbon': 'SIL 2026, Lisboa',
     'Move to reveal': 'Mova para revelar',
     '(Message from Julia)': '(Mensagem da Julia)',
-    'I’m Brazilian. At 21 I moved to Dubai, with a bachelor’s degree in Advertising and a technical diploma in Marketing, and started over from zero: a new country, a new language and a whole adult life to build.':
-      'Sou brasileira. Aos 21 me mudei para Dubai, formada em Publicidade e com técnico em Marketing, e recomecei do zero: um novo país, uma nova língua e uma vida adulta inteira para construir.',
+    'At 21 I moved to Dubai, with a bachelor’s degree in Advertising and a technical diploma in Marketing, and started over from zero: a new country, a new language and a whole adult life to build.':
+      'Aos 21 me mudei para Dubai, formada em Publicidade e com técnico em Marketing, e recomecei do zero: um novo país, uma nova língua e uma vida adulta inteira para construir.',
     'Today I create campaigns, content and events in Dubai and Brazil. I’m a brand enthusiast with a soft spot for fashion, and I’ve loved to create for as long as I can remember. BERTANI is my next challenge.':
       'Hoje crio campanhas, conteúdo e eventos em Dubai e no Brasil. Sou apaixonada por marcas, com um carinho especial pela moda, e amo criar desde que me conheço por gente. BERTANI é o meu próximo desafio.',
     'Brazil': 'Brasil',
