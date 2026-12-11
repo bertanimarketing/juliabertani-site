@@ -166,6 +166,14 @@ dd{margin:0;font-size:16px;line-height:1.45}
 .series h2 em{color:var(--rose)}
 .series .chips{grid-column:7 / -1}
 @media (max-width:860px){.series{grid-template-columns:minmax(0, 1fr)}.series h2,.series .chips{grid-column:1 / -1}}
+/* Instagram */
+.ig{display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:16px;align-items:start}
+.igc{display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:200px;padding:28px;border-radius:22px;border:1px solid var(--line);text-decoration:none;color:var(--fg);transition:border-color .4s,background-color .4s}
+.igc:hover{border-color:var(--rose);background:var(--bg2)}
+.igc span{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+.igc strong{font-family:var(--display);font-weight:500;font-size:clamp(28px, 2.6vw, 40px);line-height:1}
+.igc .go{color:var(--rose)}
+.igf{width:100%;max-width:420px;height:720px;border:0;border-radius:18px;background:var(--fg)}
 </style>
 </head>
 <body>
@@ -267,6 +275,18 @@ dd{margin:0;font-size:16px;line-height:1.45}
     </section>
   </div>
 
+  <section class="onset g" aria-label="On Instagram">
+    <p class="label">(On Instagram)</p>
+    <h2 data-pt="A semana <em>em vídeo.</em>">The week <em>on video.</em></h2>
+    <div class="ig">
+      <a class="igc" data-ig="reel/DR6h4FXjMkM" href="https://www.instagram.com/reel/DR6h4FXjMkM/" target="_blank" rel="noopener"><span>Instagram · Reel</span><strong>Watch on Instagram</strong><span class="go">Open →</span></a>
+      <a class="igc" data-ig="reel/DR2ipvSkXVC" href="https://www.instagram.com/reel/DR2ipvSkXVC/" target="_blank" rel="noopener"><span>Instagram · Reel</span><strong>Watch on Instagram</strong><span class="go">Open →</span></a>
+      <a class="igc" data-ig="reel/DR5fGpWEe5s" href="https://www.instagram.com/reel/DR5fGpWEe5s/" target="_blank" rel="noopener"><span>Instagram · Reel</span><strong>Watch on Instagram</strong><span class="go">Open →</span></a>
+      <a class="igc" data-ig="reel/DTiSTtZDze4" href="https://www.instagram.com/reel/DTiSTtZDze4/" target="_blank" rel="noopener"><span>Instagram · Reel</span><strong>Watch on Instagram</strong><span class="go">Open →</span></a>
+      <a class="igc" data-ig="reel/DNBx1xkxYxm" href="https://www.instagram.com/reel/DNBx1xkxYxm/" target="_blank" rel="noopener"><span>Instagram · Reel</span><strong>Watch on Instagram</strong><span class="go">Open →</span></a>
+    </div>
+  </section>
+
   <section class="series g" aria-label="Editions">
     <p class="label">(Editions)</p>
     <h2 data-pt="Uma semana completa ou <em>uma edição sob medida</em> para cada grupo.">A full week or <em>a tailored edition</em> for each group.</h2>
@@ -290,6 +310,22 @@ dd{margin:0;font-size:16px;line-height:1.45}
   <span>© 2026 Julia Bertani</span>
   <span>Experience created for Laren International Real Estate.</span>
 </footer>
-<script src="i18n.js?v=20261211c"></script>
+<script>
+// On the live site (juliabertani.com), the Instagram cards become embedded posts.
+(function () {
+  var live = /(^|\.)juliabertani\.com$|\.github\.io$/.test(location.hostname);
+  if (!live) return;
+  document.querySelectorAll('[data-ig]').forEach(function (a) {
+    var f = document.createElement('iframe');
+    f.className = 'igf';
+    f.src = 'https://www.instagram.com/' + a.getAttribute('data-ig') + '/embed/';
+    f.title = 'Instagram post';
+    f.loading = 'lazy';
+    f.setAttribute('allowtransparency', 'true');
+    a.replaceWith(f);
+  });
+})();
+</script>
+<script src="i18n.js?v=20261211d"></script>
 </body>
 </html>

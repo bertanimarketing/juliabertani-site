@@ -263,6 +263,7 @@
     'Experience created for Laren International Real Estate.': 'Experiência criada para a Laren International Real Estate.',
     'Immersion · Identity': 'Imersão · Identidade',
     'Immersion in Dubai': 'Imersão em Dubai',
+    '(On Instagram)': '(No Instagram)',
     // Dubai Exclusive
     '(Laren — Event series)': '(Laren — Série de eventos)',
     'An event series that takes Dubai to investors around the world. It began with one night in São Paulo.': 'Uma série de eventos que leva Dubai para investidores pelo mundo. Começou com uma noite em São Paulo.',
