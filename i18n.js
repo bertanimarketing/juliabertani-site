@@ -264,6 +264,12 @@
     'Immersion · Identity': 'Imersão · Identidade',
     'Immersion in Dubai': 'Imersão em Dubai',
     '(On Instagram)': '(No Instagram)',
+    'Every printed piece, checked by hand.': 'Cada impresso conferido à mão.',
+    'Putting up the letters, São Paulo, 2025.': 'Montando as letras, São Paulo, 2025.',
+    'The room before the doors opened.': 'O salão antes de abrir as portas.',
+    'Setting the room for the group.': 'Preparando a sala para o grupo.',
+    'The welcome kit.': 'O kit de boas-vindas.',
+    'Laren — Dubai Exclusive': 'Laren — Dubai Exclusive',
     // Dubai Exclusive
     '(Laren — Event series)': '(Laren — Série de eventos)',
     'An event series that takes Dubai to investors around the world. It began with one night in São Paulo.': 'Uma série de eventos que leva Dubai para investidores pelo mundo. Começou com uma noite em São Paulo.',
