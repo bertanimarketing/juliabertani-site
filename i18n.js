@@ -233,6 +233,7 @@
     'TV · Campaign': 'TV · Campanha',
 
     'Fair newspaper': 'Jornal da feira',
+    'Social': 'Redes sociais',
     // Dubai Exclusive
     '(Laren — Event series)': '(Laren — Série de eventos)',
     'An event series that takes Dubai to investors around the world. It began with one night in São Paulo.': 'Uma série de eventos que leva Dubai para investidores pelo mundo. Começou com uma noite em São Paulo.',
