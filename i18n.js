@@ -30,7 +30,7 @@
     'Drawing, painting, building ideas from a blank page. Creating has always been my way of thinking, long before it became my job.':
       'Desenhar, pintar, construir ideias a partir de uma página em branco. Criar sempre foi o meu jeito de pensar, muito antes de virar profissão.',
     'Moments': 'Momentos', 'milestones': 'marcos', 'Scroll →': 'Role →',
-    'Lisbon · 2026': 'Lisboa · 2026', 'Portrait': 'Retrato',
+    'Lisbon · 2026': 'Lisboa · 2026', 'Real estate fair stand': 'Stand em feira imobiliária', 'Brand portrait': 'Retrato de marca', 'TV campaign': 'Campanha para TV', 'Portrait': 'Retrato',
     'Brazilian creativity, Dubai ambition.': 'Criatividade brasileira, ambição de Dubai.',
     'In fashion, every detail is a decision. I bring that eye to every brand.': 'Na moda, cada detalhe é uma decisão. Levo esse olhar para cada marca.',
     'On brands': 'Sobre marcas',
